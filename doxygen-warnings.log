@@ -1,0 +1,115 @@
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/screens.py:33: warning: Compound stitcher::screens::_CGPoint is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/screens.py:41: warning: Compound stitcher::screens::_CGRect is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/screens.py:37: warning: Compound stitcher::screens::_CGSize is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/tools/export_side_videos.py:27: warning: Unsupported xml/html tag <out_dir> found
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/main.py:41: warning: Member EXIT_OK (variable) of namespace main is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/main.py:41: warning: Member EXIT_READ_ERROR (variable) of namespace main is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/main.py:41: warning: Member EXIT_BAD_SETTINGS (variable) of namespace main is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/main.py:14: warning: Unsupported xml/html tag <IP> found
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/main.py:19: warning: Unsupported xml/html tag <IP> found
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/settings.py:135: warning: Member _is_int(value) (function) of namespace stitcher.settings is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/settings.py:139: warning: Member _is_positive(value) (function) of namespace stitcher.settings is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/settings_file.py:15: warning: Unsupported xml/html tag <path> found
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/sync.py:33: warning: Member _encode(**fields) (function) of namespace stitcher.sync is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/sync.py:37: warning: Member _decode(data) (function) of namespace stitcher.sync is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/sync.py:30: warning: Member _APP (variable) of namespace stitcher.sync is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/sync.py:30: warning: Member _VERSION (variable) of namespace stitcher.sync is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/sync.py:14: warning: Unsupported xml/html tag <seconds> found
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/sync.py:14: warning: Unsupported xml/html tag <settings> found
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/sync.py:14: warning: Unsupported xml/html tag <counter> found
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/tools/adjust_keystone.py:57: warning: Member main(argv=None) (function) of namespace tools.adjust_keystone is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/tools/adjust_keystone.py:40: warning: Member LETTERS (variable) of namespace tools.adjust_keystone is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/tools/export_side_videos.py:60: warning: Member main(argv=None) (function) of namespace tools.export_side_videos is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/tools/export_side_videos.py:8: warning: Unsupported xml/html tag <IP> found
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/tools/make_test_video.py:90: warning: Member main(argv=None) (function) of namespace tools.make_test_video is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/tools/show_test_pattern.py:34: warning: Member a (variable) of namespace tools.show_test_pattern is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/tools/show_test_pattern.py:35: warning: Member type (variable) of namespace tools.show_test_pattern is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/tools/show_test_pattern.py:35: warning: Member int (variable) of namespace tools.show_test_pattern is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/tools/show_test_pattern.py:35: warning: Member default (variable) of namespace tools.show_test_pattern is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/tools/show_test_pattern.py:37: warning: Member help (variable) of namespace tools.show_test_pattern is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/tools/show_test_pattern.py:39: warning: Member args (variable) of namespace tools.show_test_pattern is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/tools/show_test_pattern.py:40: warning: Member pos (variable) of namespace tools.show_test_pattern is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/tools/show_test_pattern.py:41: warning: Member window (variable) of namespace tools.show_test_pattern is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/blend_mask.py:45: warning: Member weights (variable) of class stitcher.blend_mask.BlendMask is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/blend_mask.py:47: warning: Member columns (variable) of class stitcher.blend_mask.BlendMask is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/clock.py:27: warning: Member clock (variable) of class stitcher.clock.PlaybackClock is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/controls.py:31: warning: Member pipeline (variable) of class stitcher.controls.Controls is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/controls.py:32: warning: Member windows (variable) of class stitcher.controls.Controls is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/display.py:26: warning: Member name (variable) of class stitcher.display.ProjectorWindow is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/display.py:27: warning: Member position (variable) of class stitcher.display.ProjectorWindow is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/display.py:28: warning: Member fullscreen (variable) of class stitcher.display.ProjectorWindow is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/display.py:29: warning: Member _open (variable) of class stitcher.display.ProjectorWindow is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/geometry.py:54: warning: Member res_x (variable) of class stitcher.geometry.Geometry is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/geometry.py:54: warning: Member res_y (variable) of class stitcher.geometry.Geometry is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/geometry.py:57: warning: Member overlap_px (variable) of class stitcher.geometry.Geometry is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/image_source.py:21: warning: Member path (variable) of class stitcher.image_source.ImageSource is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/keystone.py:34: warning: Member width (variable) of class stitcher.keystone.Keystone is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/keystone.py:34: warning: Member height (variable) of class stitcher.keystone.Keystone is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/keystone.py:35: warning: Member matrix (variable) of class stitcher.keystone.Keystone is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/keystone_editor.py:21: warning: Member width (variable) of class stitcher.keystone_editor.KeystoneEditor is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/keystone_editor.py:21: warning: Member height (variable) of class stitcher.keystone_editor.KeystoneEditor is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/keystone_editor.py:22: warning: Member corners (variable) of class stitcher.keystone_editor.KeystoneEditor is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/pipeline.py:34: warning: Member settings (variable) of class stitcher.pipeline.Pipeline is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/pipeline.py:35: warning: Member geometry (variable) of class stitcher.pipeline.Pipeline is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/pipeline.py:37: warning: Member frame_size (variable) of class stitcher.pipeline.Pipeline is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/pipeline.py:38: warning: Member keystones (variable) of class stitcher.pipeline.Pipeline is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/pipeline.py:44: warning: Member keystone_enabled (variable) of class stitcher.pipeline.Pipeline is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/pipeline.py:45: warning: Member gamma (variable) of class stitcher.pipeline.Pipeline is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/pipeline.py:46: warning: Member curve (variable) of class stitcher.pipeline.Pipeline is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/pipeline.py:79: warning: Member masks (variable) of class stitcher.pipeline.Pipeline is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/pipeline.py:77: warning: Member _build_masks(self) (function) of class stitcher.pipeline.Pipeline is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/pipeline.py:75: warning: Member _plans (variable) of class stitcher.pipeline.Pipeline is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/pipeline.py:183: warning: Member _to_light (variable) of class stitcher.pipeline.Pipeline is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/pipeline.py:184: warning: Member _to_pixel (variable) of class stitcher.pipeline.Pipeline is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/pipeline.py:186: warning: Member _tables_gamma (variable) of class stitcher.pipeline.Pipeline is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/player.py:31: warning: Member window (variable) of class stitcher.player.Output is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/player.py:32: warning: Member render (variable) of class stitcher.player.Output is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/player.py:33: warning: Member pattern_render (variable) of class stitcher.player.Output is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/player.py:57: warning: Member source (variable) of class stitcher.player.VideoPlayer is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/player.py:58: warning: Member outputs (variable) of class stitcher.player.VideoPlayer is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/player.py:59: warning: Member clock (variable) of class stitcher.player.VideoPlayer is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/player.py:60: warning: Member controls (variable) of class stitcher.player.VideoPlayer is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/player.py:61: warning: Member leader (variable) of class stitcher.player.VideoPlayer is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/player.py:62: warning: Member follower (variable) of class stitcher.player.VideoPlayer is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/player.py:63: warning: Member max_seconds (variable) of class stitcher.player.VideoPlayer is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/player.py:64: warning: Member key_poll (variable) of class stitcher.player.VideoPlayer is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/player.py:65: warning: Member log (variable) of class stitcher.player.VideoPlayer is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/player.py:66: warning: Member tolerance (variable) of class stitcher.player.VideoPlayer is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/player.py:75: warning: Member _draw(self, frame) (function) of class stitcher.player.VideoPlayer is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/player.py:83: warning: Member _timed_out(self) (function) of class stitcher.player.VideoPlayer is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/player.py:104: warning: Member _live(self) (function) of class stitcher.player.VideoPlayer is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/player.py:173: warning: Member _play(self) (function) of class stitcher.player.VideoPlayer is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/player.py:69: warning: Member _last_index (variable) of class stitcher.player.VideoPlayer is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/player.py:70: warning: Member _frame (variable) of class stitcher.player.VideoPlayer is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/player.py:71: warning: Member _deadline (variable) of class stitcher.player.VideoPlayer is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/screens.py:34: warning: Member _fields_ (variable) of class stitcher.screens._CGPoint is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/screens.py:38: warning: Member _fields_ (variable) of class stitcher.screens._CGSize is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/screens.py:42: warning: Member _fields_ (variable) of class stitcher.screens._CGRect is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/settings.py:131: warning: Member source_path (variable) of class stitcher.settings.Settings is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/sync.py:61: warning: Member peer (variable) of class stitcher.sync.SyncLeader is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/sync.py:62: warning: Member fingerprint (variable) of class stitcher.sync.SyncLeader is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/sync.py:63: warning: Member log (variable) of class stitcher.sync.SyncLeader is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/sync.py:64: warning: Member sock (variable) of class stitcher.sync.SyncLeader is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/sync.py:98: warning: Member _read_answers(self) (function) of class stitcher.sync.SyncLeader is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/sync.py:67: warning: Member _seq (variable) of class stitcher.sync.SyncLeader is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/sync.py:68: warning: Member _last_send (variable) of class stitcher.sync.SyncLeader is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/sync.py:69: warning: Member _last_state (variable) of class stitcher.sync.SyncLeader is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/sync.py:70: warning: Member _last_live (variable) of class stitcher.sync.SyncLeader is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/sync.py:132: warning: Member fingerprint (variable) of class stitcher.sync.SyncFollower is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/sync.py:133: warning: Member log (variable) of class stitcher.sync.SyncFollower is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/sync.py:134: warning: Member sock (variable) of class stitcher.sync.SyncFollower is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/sync.py:145: warning: Member _receive_loop(self) (function) of class stitcher.sync.SyncFollower is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/sync.py:137: warning: Member _lock (variable) of class stitcher.sync.SyncFollower is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/sync.py:138: warning: Member _latest (variable) of class stitcher.sync.SyncFollower is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/sync.py:139: warning: Member _warned_fp (variable) of class stitcher.sync.SyncFollower is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/sync.py:140: warning: Member _applied_live (variable) of class stitcher.sync.SyncFollower is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/sync.py:141: warning: Member _running (variable) of class stitcher.sync.SyncFollower is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/sync.py:142: warning: Member _thread (variable) of class stitcher.sync.SyncFollower is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/video_source.py:53: warning: Member path (variable) of class stitcher.video_source.VideoSource is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/video_source.py:54: warning: Member fps (variable) of class stitcher.video_source.VideoSource is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/video_source.py:55: warning: Member frame_count (variable) of class stitcher.video_source.VideoSource is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/video_source.py:56: warning: Member size (variable) of class stitcher.video_source.VideoSource is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/video_source.py:57: warning: Member _cap (variable) of class stitcher.video_source.VideoSource is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/video_source.py:58: warning: Member _next (variable) of class stitcher.video_source.VideoSource is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/video_source.py:59: warning: Member _last_index (variable) of class stitcher.video_source.VideoSource is not documented.
+/Users/waiyanzawwin/dev/PBL4_Projector/Project/stitcher/video_source.py:60: warning: Member _last_frame (variable) of class stitcher.video_source.VideoSource is not documented.

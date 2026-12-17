@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="OverLap">
+  <title>OverLap</title>
+  <!-- For dark backgrounds. Two projector beams; the bright triangle is the blend zone. -->
+  <polygon points="14,10 4,56 44,56" fill="#2457e6"/>
+  <polygon points="50,10 20,56 60,56" fill="#1a44b8"/>
+  <polygon points="32,37.6 20,56 44,56" fill="#9db8ff"/>
+  <circle cx="14" cy="10" r="4" fill="#e6e8ec"/>
+  <circle cx="50" cy="10" r="4" fill="#e6e8ec"/>
+</svg>

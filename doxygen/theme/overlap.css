@@ -1,0 +1,429 @@
+/* OverLap theme for Doxygen 1.18 (PBL4 G2-1).
+   Colors and type follow Brand/tokens.css and the guide page.
+   Light is html; dark is html.dark-mode (HTML_COLORSTYLE = TOGGLE adds the toggle button).
+   Doxygen's own stylesheet is driven by CSS variables, so most of the theme is a variable list. */
+
+/* ---------- Light ---------- */
+html {
+  --ol-blue: #2457e6;
+  --ol-blue-hover: #1a44b8;
+  --ol-blend: #0b2a7a;
+  --ol-accent-soft: #e9efff;
+  --ol-fg: #0f1115;
+  --ol-fg-2: #4b5160;
+  --ol-fg-3: #6b7180;
+  --ol-bg: #ffffff;
+  --ol-bg-2: #f7f8fa;
+  --ol-bg-3: #eef0f3;
+  --ol-line: #e6e8ec;
+  --ol-line-2: #d3d7de;
+  --ol-shadow: 0 1px 2px rgba(15,17,21,.04), 0 16px 40px -20px rgba(15,17,21,.18);
+
+  --font-family-normal: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  --font-family-title: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-family-monospace: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-family-nav: var(--font-family-normal);
+  --font-family-toc: var(--font-family-normal);
+  --font-family-search: var(--font-family-normal);
+  --font-family-tooltip: var(--font-family-normal);
+
+  --page-background-color: var(--ol-bg);
+  --page-foreground-color: var(--ol-fg);
+  --page-link-color: var(--ol-blue);
+  --page-visited-link-color: var(--ol-blue);
+  --page-external-link-color: var(--ol-blue);
+
+  --index-odd-item-bg-color: var(--ol-bg-2);
+  --index-even-item-bg-color: var(--ol-bg);
+  --index-header-color: var(--ol-fg);
+  --index-separator-color: var(--ol-line-2);
+
+  --header-background-color: var(--ol-bg);
+  --header-separator-color: var(--ol-line);
+  --group-header-separator-color: var(--ol-line);
+  --group-header-color: var(--ol-fg);
+  --title-background-color: var(--ol-bg);
+  --title-separator-color: var(--ol-line);
+  --footer-foreground-color: var(--ol-fg-3);
+
+  --blockquote-background-color: var(--ol-bg-2);
+  --blockquote-border-color: var(--ol-blue);
+  --scrollbar-thumb-color: var(--ol-line-2);
+  --scrollbar-background-color: var(--ol-bg-2);
+
+  --icon-background-color: var(--ol-blue);
+  --icon-foreground-color: #ffffff;
+  --icon-folder-open-fill-color: var(--ol-accent-soft);
+  --icon-folder-fill-color: var(--ol-accent-soft);
+  --icon-folder-border-color: var(--ol-blue);
+  --icon-doc-fill-color: var(--ol-accent-soft);
+  --icon-doc-border-color: var(--ol-blue);
+
+  --memdecl-background-color: var(--ol-bg);
+  --memdecl-foreground-color: var(--ol-fg-2);
+  --memdecl-template-color: var(--ol-blue);
+  --memdecl-border-color: var(--ol-line);
+  --memdef-border-color: var(--ol-line-2);
+  --memdef-title-background-color: var(--ol-bg-2);
+  --memdef-proto-background-color: var(--ol-bg-2);
+  --memdef-proto-text-color: var(--ol-fg);
+  --memdef-param-name-color: var(--ol-blend);
+  --memdef-template-color: var(--ol-blue);
+
+  --table-cell-border-color: var(--ol-line-2);
+  --table-header-background-color: var(--ol-bg-3);
+  --table-header-foreground-color: var(--ol-fg);
+
+  --label-background-color: var(--ol-accent-soft);
+  --label-left-top-border-color: var(--ol-accent-soft);
+  --label-right-bottom-border-color: var(--ol-accent-soft);
+  --label-foreground-color: var(--ol-blend);
+
+  --nav-background-color: var(--ol-bg);
+  --nav-foreground-color: var(--ol-fg-2);
+  --nav-border-color: var(--ol-line);
+  --nav-breadcrumb-separator-color: var(--ol-line-2);
+  --nav-breadcrumb-active-bg: var(--ol-bg-2);
+  --nav-breadcrumb-color: var(--ol-fg-2);
+  --nav-splitbar-bg-color: var(--ol-line);
+  --nav-splitbar-handle-color: var(--ol-line-2);
+  --nav-text-normal-color: var(--ol-fg-2);
+  --nav-menu-button-color: var(--ol-fg-2);
+  --nav-menu-background-color: var(--ol-bg);
+  --nav-menu-foreground-color: var(--ol-fg-2);
+  --nav-menu-active-bg: var(--ol-bg-2);
+  --nav-menu-active-color: var(--ol-blue);
+  --nav-arrow-color: var(--ol-line-2);
+  --nav-arrow-selected-color: var(--ol-blue);
+  --nav-font-size-level1: 14px;
+  --nav-font-size-level2: 12px;
+
+  --toc-background-color: var(--ol-bg-2);
+  --toc-border-color: var(--ol-line);
+  --toc-header-color: var(--ol-fg);
+
+  --search-background-color: var(--ol-bg);
+  --search-foreground-color: var(--ol-fg-3);
+  --search-active-color: var(--ol-fg);
+  --search-filter-highlight-bg-color: var(--ol-blue);
+  --search-results-foreground-color: var(--ol-blue);
+  --search-box-border-color: var(--ol-line-2);
+
+  --code-keyword-color: #1a44b8;
+  --code-type-keyword-color: #0b2a7a;
+  --code-flow-keyword-color: #8a3ffc;
+  --code-comment-color: #6b7180;
+  --code-preprocessor-color: #8a5a00;
+  --code-string-literal-color: #0a7a52;
+  --code-char-literal-color: #0a7a52;
+  --fragment-foreground-color: var(--ol-fg);
+  --fragment-background-color: var(--ol-bg-2);
+  --fragment-border-color: var(--ol-line);
+  --fragment-lineno-border-color: var(--ol-line);
+  --fragment-lineno-background-color: var(--ol-bg-3);
+  --fragment-lineno-foreground-color: var(--ol-fg-3);
+  --fragment-lineno-link-fg-color: var(--ol-blue);
+  --fragment-lineno-link-bg-color: var(--ol-bg-3);
+  --fragment-lineno-link-hover-fg-color: var(--ol-blue-hover);
+  --fragment-lineno-link-hover-bg-color: var(--ol-line);
+  --tooltip-link-color: var(--ol-blue);
+  --tooltip-declaration-color: var(--ol-blend);
+
+  --todo-color-bg: var(--ol-accent-soft);
+  --todo-color-hl: var(--ol-blue);
+  --todo-color-text: var(--ol-blend);
+}
+
+/* ---------- Dark (brand default on the guide page) ---------- */
+html.dark-mode {
+  --ol-blue: #6f93f2;
+  --ol-blue-hover: #9db8ff;
+  --ol-blend: #9db8ff;
+  --ol-accent-soft: rgba(111,147,242,.14);
+  --ol-fg: #e6e8ec;
+  --ol-fg-2: #aab1bd;
+  --ol-fg-3: #8b919e;
+  --ol-bg: #0f1115;
+  --ol-bg-2: #161a21;
+  --ol-bg-3: #22262e;
+  --ol-line: #22262e;
+  --ol-line-2: #343a45;
+  --ol-shadow: 0 1px 2px rgba(0,0,0,.3), 0 16px 40px -20px rgba(0,0,0,.6);
+
+  /* Doxygen's dark list sets these too; repeat them so they follow the palette above. */
+  --page-background-color: var(--ol-bg);
+  --page-foreground-color: var(--ol-fg);
+  --page-link-color: var(--ol-blue);
+  --page-visited-link-color: var(--ol-blue);
+  --page-external-link-color: var(--ol-blue);
+  --index-odd-item-bg-color: var(--ol-bg-2);
+  --index-even-item-bg-color: var(--ol-bg);
+  --index-header-color: var(--ol-fg);
+  --index-separator-color: var(--ol-line-2);
+  --header-background-color: var(--ol-bg);
+  --header-separator-color: var(--ol-line);
+  --group-header-separator-color: var(--ol-line);
+  --group-header-color: var(--ol-fg);
+  --title-background-color: var(--ol-bg);
+  --title-separator-color: var(--ol-line);
+  --footer-foreground-color: var(--ol-fg-3);
+  --blockquote-background-color: var(--ol-bg-2);
+  --blockquote-border-color: var(--ol-blue);
+  --scrollbar-thumb-color: var(--ol-line-2);
+  --scrollbar-background-color: var(--ol-bg-2);
+  --icon-background-color: #2457e6;
+  --icon-foreground-color: #ffffff;
+  --icon-folder-open-fill-color: var(--ol-accent-soft);
+  --icon-folder-fill-color: var(--ol-accent-soft);
+  --icon-folder-border-color: var(--ol-blue);
+  --icon-doc-fill-color: var(--ol-accent-soft);
+  --icon-doc-border-color: var(--ol-blue);
+  --memdecl-background-color: var(--ol-bg);
+  --memdecl-foreground-color: var(--ol-fg-2);
+  --memdecl-template-color: var(--ol-blue);
+  --memdecl-border-color: var(--ol-line);
+  --memdef-border-color: var(--ol-line-2);
+  --memdef-title-background-color: var(--ol-bg-2);
+  --memdef-proto-background-color: var(--ol-bg-2);
+  --memdef-proto-text-color: var(--ol-fg);
+  --memdef-param-name-color: var(--ol-blend);
+  --memdef-template-color: var(--ol-blue);
+  --table-cell-border-color: var(--ol-line-2);
+  --table-header-background-color: var(--ol-bg-3);
+  --table-header-foreground-color: var(--ol-fg);
+  --label-background-color: var(--ol-accent-soft);
+  --label-left-top-border-color: transparent;
+  --label-right-bottom-border-color: transparent;
+  --label-foreground-color: var(--ol-blend);
+  --nav-background-color: var(--ol-bg);
+  --nav-foreground-color: var(--ol-fg-2);
+  --nav-border-color: var(--ol-line);
+  --nav-breadcrumb-separator-color: var(--ol-line-2);
+  --nav-breadcrumb-active-bg: var(--ol-bg-2);
+  --nav-breadcrumb-color: var(--ol-fg-2);
+  --nav-splitbar-bg-color: var(--ol-line);
+  --nav-splitbar-handle-color: var(--ol-line-2);
+  --nav-text-normal-color: var(--ol-fg-2);
+  --nav-menu-button-color: var(--ol-fg-2);
+  --nav-menu-background-color: var(--ol-bg);
+  --nav-menu-foreground-color: var(--ol-fg-2);
+  --nav-menu-active-bg: var(--ol-bg-2);
+  --nav-menu-active-color: var(--ol-blue);
+  --nav-arrow-color: var(--ol-line-2);
+  --nav-arrow-selected-color: var(--ol-blue);
+  --toc-background-color: var(--ol-bg-2);
+  --toc-border-color: var(--ol-line);
+  --toc-header-color: var(--ol-fg);
+  --search-background-color: var(--ol-bg-2);
+  --search-foreground-color: var(--ol-fg-3);
+  --search-active-color: var(--ol-fg);
+  --search-filter-highlight-bg-color: #2457e6;
+  --search-results-foreground-color: var(--ol-blue);
+  --search-box-border-color: var(--ol-line-2);
+  --code-keyword-color: #8fb0ff;
+  --code-type-keyword-color: #9db8ff;
+  --code-flow-keyword-color: #d2a8ff;
+  --code-comment-color: #8b919e;
+  --code-preprocessor-color: #e3b341;
+  --code-string-literal-color: #7ee2b8;
+  --code-char-literal-color: #7ee2b8;
+  --fragment-foreground-color: var(--ol-fg);
+  --fragment-background-color: var(--ol-bg-2);
+  --fragment-border-color: var(--ol-line);
+  --fragment-lineno-border-color: var(--ol-line);
+  --fragment-lineno-background-color: var(--ol-bg-3);
+  --fragment-lineno-foreground-color: var(--ol-fg-3);
+  --fragment-lineno-link-fg-color: var(--ol-blue);
+  --fragment-lineno-link-bg-color: var(--ol-bg-3);
+  --fragment-lineno-link-hover-fg-color: var(--ol-blue-hover);
+  --fragment-lineno-link-hover-bg-color: var(--ol-line-2);
+  --tooltip-foreground-color: var(--ol-fg);
+  --tooltip-background-color: rgba(22,26,33,.92);
+  --tooltip-arrow-background-color: #161a21;
+  --tooltip-link-color: var(--ol-blue);
+  --tooltip-declaration-color: var(--ol-blend);
+  --todo-color-bg: var(--ol-accent-soft);
+  --todo-color-hl: var(--ol-blue);
+  --todo-color-text: var(--ol-fg);
+}
+
+/* ---------- Base ---------- */
+body, table, div, p, dl { font-family: var(--font-family-normal); }
+body { font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+div.contents { max-width: 980px; margin-left: 40px; margin-right: 40px; padding-bottom: 48px; }
+@media (max-width: 760px) { div.contents { margin-left: 16px; margin-right: 16px; } }
+a { text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+a.el { font-weight: 500; }
+:focus-visible { outline: 2px solid var(--ol-blue); outline-offset: 2px; border-radius: 4px; }
+
+/* ---------- Title area: mark + wordmark + brief ---------- */
+#titlearea { padding: 12px 40px 12px 32px; border-bottom: 1px solid var(--ol-line); background: var(--ol-bg); }
+#projectlogo { padding-right: 12px; }
+#projectlogo a.ol-home { display: block; line-height: 0; }
+#projectlogo img.ol-mark { width: 40px; height: 40px; }
+#projectname { font: 700 24px/1.1 var(--font-family-title); letter-spacing: -.02em; margin: 0; padding: 0; }
+#projectname a.ol-wm { color: var(--ol-fg); text-decoration: none; }
+#projectname a.ol-wm em { font-style: normal; color: var(--ol-blue); }
+#projectnumber { margin-left: 10px; font: 500 12px var(--font-family-monospace); color: var(--ol-fg-3); vertical-align: middle; }
+#projectbrief { font-size: 13px; color: var(--ol-fg-3); margin-top: 3px; padding: 0; }
+
+/* ---------- Top menu ---------- */
+#main-nav { border-bottom: 1px solid var(--ol-line); background: var(--ol-bg); }
+.sm-dox, .sm-dox ul { background: var(--ol-bg) !important; background-image: none !important; }
+.sm-dox { padding: 0 24px; }
+.sm-dox a, .sm-dox a:focus, .sm-dox a:active, .sm-dox a.highlighted {
+  font-family: var(--font-family-normal); font-size: 14px; font-weight: 500;
+  color: var(--ol-fg-2) !important; text-shadow: none !important; background-image: none !important;
+}
+.sm-dox a:hover { color: var(--ol-fg) !important; background: var(--ol-bg-2) !important; text-decoration: none; }
+.sm-dox ul { border: 1px solid var(--ol-line) !important; border-radius: 8px !important; box-shadow: var(--ol-shadow) !important; }
+.sm-dox ul a { font-weight: 400; }
+#MSearchBox { border-radius: 8px; }
+
+/* ---------- Page header and headings ---------- */
+div.header { background: var(--ol-bg); border-bottom: 1px solid var(--ol-line); background-image: none; }
+div.headertitle { padding: 28px 40px 18px; }
+@media (max-width: 760px) { div.headertitle { padding: 20px 16px 12px; } }
+div.header .title, .title {
+  font: 700 32px/1.15 var(--font-family-title); letter-spacing: -.03em; color: var(--ol-fg); margin: 0;
+}
+div.summary { padding: 18px 40px 0 0; font-size: 13px; }
+h1, h2, h3, h4 { font-family: var(--font-family-title); font-weight: 700; letter-spacing: -.02em; color: var(--ol-fg); }
+div.contents h1 { font-size: 26px; margin-top: 40px; }
+div.contents h2 { font-size: 21px; margin-top: 36px; }
+div.contents h3 { font-size: 17px; margin-top: 28px; }
+h2.groupheader {
+  font-size: 20px; color: var(--ol-fg); border-bottom: 1px solid var(--ol-line);
+  padding-bottom: 8px; margin-top: 40px; box-shadow: none;
+}
+/* The blend ramp from the guide page, under each section heading */
+div.contents h1::after, h2.groupheader::after {
+  content: ""; display: block; width: 44px; height: 4px; border-radius: 2px; margin-top: 10px;
+  background: linear-gradient(90deg, #2457e6 0 40%, #9db8ff 40% 60%, #1a44b8 60% 100%);
+}
+h2.groupheader::after { margin-top: 8px; }
+
+/* ---------- Tables (Markdown and member lists) ---------- */
+table.markdownTable, table.doxtable, table.fieldtable {
+  border-collapse: separate; border-spacing: 0; border: 1px solid var(--ol-line-2);
+  border-radius: 10px; overflow: hidden; box-shadow: none; margin: 16px 0;
+}
+table.markdownTable td, table.markdownTable th, table.doxtable td, table.doxtable th {
+  border: 0; border-bottom: 1px solid var(--ol-line); padding: 9px 14px; vertical-align: top;
+}
+table.markdownTable tr:last-child td, table.doxtable tr:last-child td { border-bottom: 0; }
+table.markdownTable th.markdownTableHeadNone, table.markdownTable th.markdownTableHeadLeft,
+table.markdownTable th.markdownTableHeadCenter, table.markdownTable th.markdownTableHeadRight, table.doxtable th {
+  background: var(--ol-bg-2); color: var(--ol-fg); font-size: 13px; font-weight: 600;
+  border-bottom: 1px solid var(--ol-line-2);
+}
+table.memberdecls { border-collapse: separate; }
+.memberdecls td, .fieldtable td { font-size: 14px; }
+.memItemLeft, .memItemRight, .memTemplItemLeft, .memTemplItemRight { padding-top: 6px; padding-bottom: 6px; }
+.memSeparator { border-bottom-color: var(--ol-line); }
+.mdescLeft, .mdescRight { color: var(--ol-fg-3); }
+table.directory { border: 1px solid var(--ol-line); border-radius: 10px; overflow: hidden; width: 100%; }
+table.directory td { padding: 7px 12px; }
+
+/* ---------- Member documentation boxes ---------- */
+.memtitle {
+  background-image: none; border: 1px solid var(--ol-line-2); border-bottom: 0;
+  border-radius: 10px 10px 0 0; font: 600 15px var(--font-family-monospace); padding: 8px 14px;
+}
+.memtitle .permalink a { color: var(--ol-fg-3); }
+.memitem { box-shadow: none; border-radius: 0 10px 10px 10px; margin-bottom: 22px; }
+.memproto, dl.reflist dt {
+  background-image: none; box-shadow: none; text-shadow: none; border-color: var(--ol-line-2);
+  border-radius: 0 10px 0 0; padding: 10px 14px;
+}
+.memdoc, dl.reflist dd {
+  background-image: none; box-shadow: none; border-color: var(--ol-line-2);
+  border-radius: 0 0 10px 10px; padding: 6px 16px 14px;
+}
+.memname { font-family: var(--font-family-monospace); font-weight: 600; font-size: 14px; }
+.paramname { color: var(--ol-blend); font-style: normal; }
+.paramname em { font-style: normal; }
+table.params .paramdir { font: 12px var(--font-family-monospace); color: var(--ol-fg-3); }
+span.mlabel { border-radius: 4px; padding: 2px 6px; font-size: 11px; font-weight: 600; box-shadow: none; }
+
+/* ---------- Code ---------- */
+div.fragment, pre.fragment {
+  border-radius: 8px; padding: 12px 14px; border: 1px solid var(--fragment-border-color);
+  font-size: 13px; line-height: 1.55; box-shadow: none;
+}
+div.line { font-family: var(--font-family-monospace); font-size: 13px; line-height: 1.55; }
+code, tt { font-family: var(--font-family-monospace); font-size: .9em; }
+p code, li code, td code {
+  background: var(--ol-bg-3); padding: 1px 5px; border-radius: 4px; color: var(--ol-fg);
+}
+
+/* ---------- Notes, todo, warnings: one calm style with a colored left bar ---------- */
+dl.note, dl.todo, dl.warning, dl.attention, dl.remark, dl.bug, dl.deprecated, dl.pre, dl.post, dl.invariant, dl.see, dl.since {
+  border-radius: 8px; padding: 10px 14px 10px 16px; margin: 16px 0;
+}
+dl.section dt { font-family: var(--font-family-normal); font-weight: 600; }
+
+/* ---------- Side tree ---------- */
+#nav-tree { background: var(--ol-bg); background-image: none; }
+#nav-tree .label { font-family: var(--font-family-normal); font-size: 13.5px; }
+#nav-tree .selected { background-image: none; background: var(--ol-accent-soft); text-shadow: none; border-radius: 6px; }
+#nav-tree .selected a { color: var(--ol-blue); font-weight: 600; }
+#side-nav { border-right: 1px solid var(--ol-line); }
+.ui-resizable-e { background: transparent; border-right: 1px solid var(--ol-line); }
+
+/* ---------- Footer / breadcrumb ---------- */
+.navpath ul { background: var(--ol-bg-2); background-image: none; border: 0; border-top: 1px solid var(--ol-line); color: var(--ol-fg-3); }
+.navpath li.navelem a { color: var(--ol-fg-2); text-shadow: none; }
+.navpath li.footer { color: var(--ol-fg-3); font-size: 12px; }
+address.footer { color: var(--ol-fg-3); font-size: 12px; padding: 16px 40px; }
+hr.footer { border: 0; border-top: 1px solid var(--ol-line); }
+
+/* ---------- Pieces used by the pages (docs/doxygen/pages) ---------- */
+/* Figures: wrap a UML picture in a card like the guide page */
+div.image { margin: 20px 0; }
+div.image img {
+  max-width: 100%; height: auto; border: 1px solid var(--ol-line); border-radius: 12px;
+  background: #ffffff; padding: 12px; box-shadow: var(--ol-shadow);
+}
+div.image .caption { font-size: 13px; color: var(--ol-fg-2); margin-top: 8px; }
+/* Numbered steps, written in Markdown as a table with class "ol-steps" via HTML in the page */
+table.ol-steps { width: 100%; border-collapse: separate; border-spacing: 10px 0; margin: 16px -10px; }
+table.ol-steps td {
+  width: 20%; vertical-align: top; padding: 16px; border: 1px solid var(--ol-line);
+  border-radius: 12px; background: var(--ol-bg-2); font-size: 14px; color: var(--ol-fg-2);
+}
+table.ol-steps b.n {
+  display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  font: 600 12px var(--font-family-monospace); color: #fff; background: #2457e6;
+}
+table.ol-steps code { display: block; margin: 10px 0 4px; font-weight: 600; color: var(--ol-blue); background: none; padding: 0; }
+@media (max-width: 860px) {
+  table.ol-steps, table.ol-steps tbody, table.ol-steps tr, table.ol-steps td { display: block; width: auto; }
+  table.ol-steps td { margin: 0 0 10px; }
+  table.ol-steps { margin: 16px 0; }
+}
+/* Formula box, like .eq on the guide page */
+div.ol-eq {
+  padding: 12px 16px; background: var(--ol-bg-2); border: 1px solid var(--ol-line); border-radius: 8px;
+  font: 13.5px/1.9 var(--font-family-monospace); overflow-x: auto; margin: 16px 0;
+}
+div.ol-eq span { color: var(--ol-fg-3); }
+/* Status words in tables */
+span.ol-ok { color: #16803c; font-weight: 600; }
+span.ol-open { color: #b35c00; font-weight: 600; }
+html.dark-mode span.ol-ok { color: #3fb950; }
+html.dark-mode span.ol-open { color: #e3b341; }
+kbd {
+  font: 600 12px var(--font-family-monospace); padding: 2px 6px; border-radius: 5px;
+  border: 1px solid var(--ol-line-2); border-bottom-width: 2px; background: var(--ol-bg-2); color: var(--ol-fg);
+}
+
+/* ---------- Phones: drop the side tree, the ☰ menu has every page ---------- */
+@media (max-width: 767px) {
+  #side-nav { display: none !important; }
+  #doc-content { margin-left: 0 !important; }
+  #titlearea { padding: 10px 16px; }
+  #projectlogo img.ol-mark { width: 32px; height: 32px; }
+  #projectname { font-size: 20px; }
+}
