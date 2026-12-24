@@ -43,7 +43,7 @@
   <td id="projectalign">
    <div id="projectname"><a href="index.html" class="ol-wm">Over<em>Lap</em></a><span id="projectnumber">0.1.0</span>
    </div>
-   <div id="projectbrief">Two-projector stitching and edge blending · PBL4 G2-1</div>
+   <div id="projectbrief">Two-projector alpha blending · PBL4 G2-1</div>
   </td>
  </tr>
  </tbody>
@@ -128,77 +128,91 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('design.html','
   <div class="headertitle"><div class="title">Design </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="md_docs_2doxygen_2pages_2design"></a></p>
-<p>The UML diagrams are drawn in Astah (<span class="tt">docs/uml/G2-1_UML.asta</span>) by the UML Designer and exported as PNG into <span class="tt">docs/uml</span>. Re-export them there and rebuild the docs to update this page.</p>
+<div class="textblock"><p><a class="anchor" id="md_doxygen_2pages_2design"></a></p>
+<p>The UML diagrams are in the <span class="tt">uml_diagrams</span> repository: <span class="tt">PBL4_G2_UMLDiagram.asta</span> and one PNG per diagram. The Python files in <span class="tt">pbl4_g2/</span> were generated from the class diagrams with M+ and then filled with our code. Doxygen copies the PNGs from <span class="tt">uml_diagrams</span>, so rebuild these pages after a diagram changes.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md0"></a>
 Use cases</h1>
 <div class="image">
 <img src="UseCase.png" alt="" width="90%"/>
 <div class="caption">
-Use cases: who runs the system and what they do</div></div>
+Use cases: what the operator does with the system</div></div>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
 Classes</h1>
 <div class="image">
 <img src="Class_Overview.png" alt="" width="100%"/>
 <div class="caption">
-Class overview</div></div>
-<p>StitcherApp (<a class="el" href="main_8py.html" title="Command line entry point: pictures and videos, one or two Macs.">main.py</a>) creates every object and connects them. The two detailed views below split the classes by job.</p>
+Class overview: the whole program</div></div>
+<p><a class="el" href="classpbl4__g2_1_1blending__app_1_1_blending_app.html" title="The application: one method per command.">pbl4_g2::blending_app::BlendingApp</a> creates every other object. The two detailed views split the classes by job.</p>
 <div class="image">
-<img src="Class_ImageBlending.png" alt="" width="100%"/>
+<img src="Class_Geometry.png" alt="" width="100%"/>
 <div class="caption">
-Image blending classes</div></div>
+Geometry: the calculation classes</div></div>
 <div class="image">
-<img src="Class_VideoPlayback.png" alt="" width="100%"/>
+<img src="Class_AppOutput.png" alt="" width="100%"/>
 <div class="caption">
-Video playback classes</div></div>
+Application and projector output</div></div>
+<p><a class="el" href="classpbl4__g2_1_1projector__output_1_1_projector_output.html" title="Parent class: one full-screen OpenCV window on one projector.">pbl4_g2::projector_output::ProjectorOutput</a> is the abstract parent of the three windows <a class="el" href="classpbl4__g2_1_1image__output_1_1_image_output.html" title="Shows one still picture full-screen until a key is pressed.">pbl4_g2::image_output::ImageOutput</a>, <a class="el" href="classpbl4__g2_1_1pattern__output_1_1_pattern_output.html" title="Shows a ruler pattern used to measure the overlap.">pbl4_g2::pattern_output::PatternOutput</a> and <a class="el" href="classpbl4__g2_1_1tuner__output_1_1_tuner_output.html" title="Live tuner on the projector: change the overlap and gamma with keys.">pbl4_g2::tuner_output::TunerOutput</a>. Each child implements <span class="tt">run()</span>.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
-Showing a picture</h1>
+From the picture file to the projectors</h1>
 <div class="image">
-<img src="Activity_ShowPicture.png" alt="" width="70%"/>
+<img src="Activity_ShowBlendedImage.png" alt="" width="70%"/>
 <div class="caption">
-Activity: show a picture</div></div>
+Activity: show a blended image</div></div>
 <div class="image">
-<img src="Communication_ShowPicture.png" alt="" width="100%"/>
+<img src="Communication_PrepareAndShow.png" alt="" width="100%"/>
 <div class="caption">
-Communication: objects working together to show one picture</div></div>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
-Playing a video on two Macs</h1>
-<div class="image">
-<img src="Activity_PlayVideo.png" alt="" width="70%"/>
-<div class="caption">
-Activity: play a video</div></div>
-<div class="image">
-<img src="Sequence_VideoSync.png" alt="" width="100%"/>
-<div class="caption">
-Sequence: leader and follower keep the same frame</div></div>
-<p>The leader sends its position about 10 times a second (<a class="el" href="classstitcher_1_1sync_1_1_sync_leader.html" title="Sends this Mac&#39;s playback position to the follower.">stitcher::sync::SyncLeader</a>). The follower moves its <a class="el" href="classstitcher_1_1clock_1_1_playback_clock.html" title="Position in the video [s] = now - origin.">stitcher::clock::PlaybackClock</a> when it is more than 1.5 frames off (<a class="el" href="classstitcher_1_1sync_1_1_sync_follower.html" title="Receives the leader&#39;s position in a background thread.">stitcher::sync::SyncFollower</a>). Only positions are sent, so the clocks of the two Macs do not have to agree.</p>
+Communication: objects working together in prepare and show</div></div>
 <div class="image">
 <img src="Deployment.png" alt="" width="90%"/>
 <div class="caption">
-Deployment: two Macs, two projectors, one cable</div></div>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+Deployment: one laptop per projector</div></div>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
 Overlap</h1>
-<p>Both pictures are the same size, side by side, at the same height:</p>
-<div class="fragment"><div class="line">|&lt;------------- w -------------&gt;|</div>
+<p><span class="tt">prepare</span> can get the overlap in two ways. They do not update each other.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone"></th><th class="markdownTableHeadNone">Geometry mode  </th><th class="markdownTableHeadNone">Measured mode  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Input  </td><td class="markdownTableBodyNone">Tape-measure values in the <span class="tt">measured</span> block  </td><td class="markdownTableBodyNone"><span class="tt">overlap_px</span> in <span class="tt">config.json</span>, or <span class="tt">--overlap-px</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Command  </td><td class="markdownTableBodyNone"><span class="tt">prepare --geometry</span>  </td><td class="markdownTableBodyNone"><span class="tt">prepare</span> when an overlap is set  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Masks  </td><td class="markdownTableBodyNone"><a class="el" href="classpbl4__g2_1_1mask__generator_1_1_mask_generator.html#ac82bbff22a68f1a8c6c41315976adb1e" title="Geometry mode: the mask of every projector.">pbl4_g2::mask_generator::MaskGenerator::generate()</a>  </td><td class="markdownTableBodyNone"><a class="el" href="classpbl4__g2_1_1mask__generator_1_1_mask_generator.html#adcb9adee1d8fbd73a023ffbdbecd614b" title="Measured mode: left and right masks from an overlap in pixels.">pbl4_g2::mask_generator::MaskGenerator::from_overlap_pixels()</a>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Cutting  </td><td class="markdownTableBodyNone"><a class="el" href="classpbl4__g2_1_1image__splitter_1_1_image_splitter.html#a6e6a12c1eb01b243833e1fc1b749306e" title="Geometry mode: cut the source with forward ray tracing.">pbl4_g2::image_splitter::ImageSplitter::split()</a>  </td><td class="markdownTableBodyNone"><a class="el" href="classpbl4__g2_1_1image__splitter_1_1_image_splitter.html#ad41ff325893737969b7479f008913c04" title="Measured mode: cut the source using an overlap in pixels.">pbl4_g2::image_splitter::ImageSplitter::split_by_overlap()</a>  </td></tr>
+</table>
+<p>In measured mode the two pictures lie side by side at the same height:</p>
+<div class="fragment"><div class="line">|&lt;----------- width -----------&gt;|</div>
 <div class="line">|   left picture                |</div>
-<div class="line">            |&lt;------------- w -------------&gt;|</div>
-<div class="line">            |   right picture               |</div>
-<div class="line">|&lt;--- d ---&gt;|&lt;-- o = w - d --&gt;|</div>
-</div><!-- fragment --><div class="ol-eq"> o [cm] = w − d<br  />
- o [px] = o [cm] · resX / w<br  />
- canvas width [px] = 2 · resX − o [px] </div><p>See <a class="el" href="classstitcher_1_1geometry_1_1_geometry.html" title="Works out the overlap and the canvas from the measured sizes.">stitcher::geometry::Geometry</a>.</p>
+<div class="line">                    |&lt;----------- width -----------&gt;|</div>
+<div class="line">                    |   right picture               |</div>
+<div class="line">                    |&lt;-overlap-&gt;|</div>
+</div><!-- fragment --><div class="ol-eq"> screen width [px] = 2 · width − overlap_px </div><h1 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+Geometry</h1>
+<p>The screen is the plane z = 0, x points right, y points down, and the projectors sit at z &lt; 0 facing +z. All lengths are in metres. Each projector is a pinhole model: a pixel is a ray from the lens.</p>
+<ul>
+<li><b>Forward ray tracing</b> finds the screen point each pixel lights (<a class="el" href="classpbl4__g2_1_1projector_1_1_projector.html#acc376f298937be0dc3f38a34b55a46c8" title="Forward ray tracing: where each pixel lands on the screen.">pbl4_g2::projector::Projector::screen_points()</a>).</li>
+<li><b>Inverse ray tracing</b> finds the pixel that lights a given screen point (<a class="el" href="classpbl4__g2_1_1projector_1_1_projector.html#a3a845059f843e3ce4acb2c1868d5cd9d" title="Inverse ray tracing: which pixel lights each screen point.">pbl4_g2::projector::Projector::screen_to_pixel()</a>).</li>
+</ul>
+<div class="ol-eq"> throw ratio = distance to screen / width of the projected picture<br  />
+ overlap [px] ≈ (picture width − lens distance) / picture width · resolution width </div><p>The model assumes both projectors are level, at the same height and pointing straight at the screen, with no lens shift or keystone.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
-Blend</h1>
-<p>A projector turns pixel value v (0..1) into light v<sup>γ</sup>. The <b>light</b> of the two projectors has to add up to 1 everywhere in the overlap, so the light ramp r(t) is chosen first and then turned into a pixel weight:</p>
-<div class="ol-eq"> light_left(t) + light_right(t) = 1 &#160;<span>t = 0..1 across the overlap</span><br  />
- r(t) + r(1 − t) = 1 &#160;<span>true for linear r(t) = t and smoothstep r(t) = 3t² − 2t³</span><br  />
- weight = r(t)<sup>1/γ</sup> </div><p>With γ = 1 the overlap looks too dark. See <a class="el" href="classstitcher_1_1blend__mask_1_1_blend_mask.html" title="Builds the per-column weights for one projector and applies them.">stitcher::blend_mask::BlendMask</a>.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
-Keystone</h1>
-<p>Each projector's half is pre-warped with a homography so it lands as a rectangle on the wall. The blend mask is warped with the picture, so the fade stays in the overlap. See <a class="el" href="classstitcher_1_1keystone_1_1_keystone.html" title="Perspective correction for one projector.">stitcher::keystone::Keystone</a> and <a class="el" href="classstitcher_1_1keystone__editor_1_1_keystone_editor.html" title="Four movable corner points inside one projector&#39;s frame.">stitcher::keystone_editor::KeystoneEditor</a>.</p>
+Masks</h1>
+<p>A mask is a number from 0 to 1 for each projector pixel. Outside the overlap it is 1.</p>
+<ul>
+<li><b>Type A (step):</b> 1 / number of projectors lighting the point. The hard step stays visible, so it is only saved for comparison.</li>
+<li><b>Type B (smooth):</b> own distance to the image edge, divided by the sum of the distances of both projectors. Used for the blended pictures in geometry mode.</li>
+<li><b>Measured:</b> a straight ramp over <span class="tt">overlap_px</span> columns, mirrored for the right side.</li>
+</ul>
+<div class="ol-eq"> type A = 1 / n<br  />
+ type B = d<sub>own</sub> / (d<sub>left</sub> + d<sub>right</sub>)<br  />
+ measured (left) = 1 − (i + 0.5) / overlap_px &#160;<span>i: column inside the overlap</span> </div><h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
+Gamma</h1>
+<p>A projector turns pixel value v (0..1) into light v<sup>γ</sup>. The <b>light</b> of both projectors has to add up to 1, so the mask is corrected last:</p>
+<div class="ol-eq"> mask = share of the light<sup>1/γ</sup> </div><p>See <a class="el" href="classpbl4__g2_1_1mask__generator_1_1_mask_generator.html#a8a748c3a107b3cd07913b10f92c59218" title="Gamma correction of a mask: alpha^(1/gamma).">pbl4_g2::mask_generator::MaskGenerator::apply_gamma()</a>.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
-Video timing</h1>
-<p>frame = position × fps, from the clock, so a slow Mac skips frames instead of falling behind. A follower that is slightly ahead holds its frame instead of seeking back. See <a class="el" href="classstitcher_1_1player_1_1_video_player.html" title="The playback loop.">stitcher::player::VideoPlayer</a>. </p>
+Preview</h1>
+<p><a class="el" href="classpbl4__g2_1_1screen__simulator_1_1_screen_simulator.html" title="Simulates the screen when both projectors are on (for the preview).">pbl4_g2::screen_simulator::ScreenSimulator</a> turns both pictures into light, adds them and turns the sum back into pixel values. It uses the same gamma as the masks, so the preview looks right for any gamma. A wrong gamma only shows on the real screen. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

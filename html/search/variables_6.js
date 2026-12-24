@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['help_0',['HELP',['../controls_8py.html#a01c2eb7e347457ab1f75ec8db63a2ccc',1,'stitcher::controls']]]
+  ['name_0',['name',['../classpbl4__g2_1_1projector_1_1_projector.html#ab79abee54f28621c165b6d8f4518e091',1,'pbl4_g2::projector::Projector']]]
 ];

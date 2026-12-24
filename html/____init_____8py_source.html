@@ -8,7 +8,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>stitcher/__init__.py Source File · OverLap docs · PBL4 G2-1</title>
+<title>pbl4_g2/__init__.py Source File · OverLap docs · PBL4 G2-1</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
@@ -43,7 +43,7 @@
   <td id="projectalign">
    <div id="projectname"><a href="index.html" class="ol-wm">Over<em>Lap</em></a><span id="projectnumber">0.1.0</span>
    </div>
-   <div id="projectbrief">Two-projector stitching and edge blending · PBL4 G2-1</div>
+   <div id="projectbrief">Two-projector alpha blending · PBL4 G2-1</div>
   </td>
  </tr>
  </tbody>
@@ -128,19 +128,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('____init_____8
   <div class="headertitle"><div class="title">__init__.py</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno"><a class="line" href="namespacestitcher.html">    1</a></span><span class="stringliteral">&quot;&quot;&quot;!</span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="stringliteral">@package stitcher</span></div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="stringliteral">@brief Two-projector image stitching and edge blending (PBL4 Group G2-1).</span></div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="stringliteral"></span> </div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="stringliteral">Processing order for one projector:</span></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="stringliteral">  1. ImageSource   – read the picture.</span></div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="stringliteral">  2. Geometry      – work out the overlap and scale the picture to the combined canvas.</span></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="stringliteral">  3. BlendMask     – fade this projector&#39;s half inside the overlap.</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="stringliteral">  4. Keystone      – pre-warp the half so it lands as a rectangle on the wall.</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="stringliteral">  5. ProjectorWindow – show the result full-screen.</span></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="stringliteral"></span> </div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="stringliteral">Pipeline ties these steps together.</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">#!/usr/bin/env python</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment"># -*- coding: utf-8 -*-</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment"># ˅</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="stringliteral">&quot;&quot;&quot;!</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="stringliteral">@package pbl4_g2</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="stringliteral">@brief PBL4 G2-1 two-projector alpha blending. Generated with M+ from the UML class diagrams.</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment"># ˄</span></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
@@ -148,7 +143,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('____init_____8
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><b>stitcher</b></li><li class="navelem"><b>__init__.py</b></li>
+    <li class="navelem"><b>pbl4_g2</b></li><li class="navelem"><b>__init__.py</b></li>
     <li class="footer">OverLap · PBL4 G2-1 · Generated on <span class="timestamp"></span> for OverLap by <a href="https://www.doxygen.org/index.html">Doxygen</a> 1.18.0</li>
   </ul>
 </div>

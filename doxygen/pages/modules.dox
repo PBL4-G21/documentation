@@ -1,0 +1,50 @@
+/*
+  One description per Python module. The @file comment in each module describes the FILE;
+  without these lines Doxygen makes no page for the module (namespace), and the import
+  lines in the source pages link to pages that do not exist.
+  Add a block here when a module is added to pbl4_g2.
+*/
+
+/** @namespace main
+ *  @brief Entry point of the two-projector blending program.
+ */
+
+/** @namespace pbl4_g2::blending_app
+ *  @brief The application: one method per command.
+ */
+
+/** @namespace pbl4_g2::configurator
+ *  @brief Reads and writes config.json and builds the Projector objects.
+ */
+
+/** @namespace pbl4_g2::image_output
+ *  @brief Full-screen window that shows one still picture.
+ */
+
+/** @namespace pbl4_g2::image_splitter
+ *  @brief Cuts the source picture for each projector and applies the blending masks.
+ */
+
+/** @namespace pbl4_g2::mask_generator
+ *  @brief Blending masks for two overlapping projectors.
+ */
+
+/** @namespace pbl4_g2::pattern_output
+ *  @brief Full-screen window that shows the ruler for measuring the overlap.
+ */
+
+/** @namespace pbl4_g2::projector
+ *  @brief Pinhole model of a projector and ray-plane geometry.
+ */
+
+/** @namespace pbl4_g2::projector_output
+ *  @brief Parent class of the full-screen windows that show pictures on a projector.
+ */
+
+/** @namespace pbl4_g2::screen_simulator
+ *  @brief Simulates the screen with both projectors on, for the before/after preview.
+ */
+
+/** @namespace pbl4_g2::tuner_output
+ *  @brief Full-screen window for changing the overlap and gamma with keys.
+ */

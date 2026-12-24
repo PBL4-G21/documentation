@@ -31,5 +31,5 @@ live list is the **Team Roles** page on the Confluence wiki (space PBLG2).
 | Jira & File Delivery Coordinator | HNIN EI EI HLAING |
 | Wiki & Meeting Notes Documenter | COSKUN Omer Faruk |
 
-Ideas were studied from previous PBL4 teams (Team 2's settings model and clock-based frame
-choice, Team 1's live tuning keys). The code is our own.
+Ideas were studied from previous PBL4 teams (Team 2's settings model, Team 1's
+live tuning keys). The code is our own.

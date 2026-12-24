@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['blendmask_0',['BlendMask',['../classstitcher_1_1blend__mask_1_1_blend_mask.html',1,'stitcher::blend_mask']]]
+  ['configurator_0',['Configurator',['../classpbl4__g2_1_1configurator_1_1_configurator.html',1,'pbl4_g2::configurator']]]
 ];

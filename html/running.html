@@ -43,7 +43,7 @@
   <td id="projectalign">
    <div id="projectname"><a href="index.html" class="ol-wm">Over<em>Lap</em></a><span id="projectnumber">0.1.0</span>
    </div>
-   <div id="projectbrief">Two-projector stitching and edge blending · PBL4 G2-1</div>
+   <div id="projectbrief">Two-projector alpha blending · PBL4 G2-1</div>
   </td>
  </tr>
  </tbody>
@@ -128,102 +128,86 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('running.html',
   <div class="headertitle"><div class="title">Running </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="md_docs_2doxygen_2pages_2running"></a></p>
-<p>All commands are run from the repository folder with the virtual environment active (see <a class="el" href="setup.html" title="Setup guide">Setup guide</a>).</p>
+<div class="textblock"><p><a class="anchor" id="md_doxygen_2pages_2running"></a></p>
+<p>Run all commands from the <span class="tt">image_blending_pbl4</span> folder, the one with <a class="el" href="main_8py.html" title="Entry point of the two-projector blending program.">main.py</a>. One laptop drives the left projector and one the right: run <span class="tt">--side left</span> on the left laptop and <span class="tt">--side right</span> on the right one. Set up the room first (see <a class="el" href="setup.html" title="Setup guide">Setup guide</a>).</p>
+<p>The examples use <span class="tt">--offset-x 1470</span>. Replace it with the value for your screens (see <a class="el" href="#offset_x" title="Window position">Window position</a>).</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
-Pictures</h1>
-<div class="fragment"><div class="line">python main.py settings.json --side left     # this Mac drives the left projector</div>
-<div class="line">python main.py settings.json --side right    # ... the right one (on the other Mac)</div>
-<div class="line">python main.py settings.json --side both     # one Mac with two projectors plugged in</div>
-</div><!-- fragment --><p>Pictures have no sync: press the same keys on both Macs.</p>
+1. Build the pictures</h1>
+<div class="fragment"><div class="line">python3 main.py prepare --geometry     # geometry mode: tape-measure values</div>
+<div class="line">python3 main.py prepare                # measured mode: overlap_px from config.json</div>
+</div><!-- fragment --><p>Run the same command on both laptops, with the same source picture and the same <span class="tt">config.json</span>. Plain <span class="tt">prepare</span> uses measured mode whenever <span class="tt">overlap_px</span> is set; if you measured with a tape, use <span class="tt">--geometry</span>.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
-Video on two Macs</h1>
-<p>Both Macs need the repository, the <b>same settings file</b> and the <b>same video file</b>. Only the side differs.</p>
-<p><b>Mac B (right projector), start it first:</b></p>
-<div class="fragment"><div class="line">python main.py settings.video.json --side right --follower</div>
-</div><!-- fragment --><p><b>Mac A (left projector):</b></p>
-<div class="fragment"><div class="line">python main.py settings.video.json --side left --leader &lt;IP of Mac B&gt;</div>
-</div><!-- fragment --><p>Mac A prints <span class="tt">sync: follower connected, settings match</span>. Press <kbd>Space</kbd> to start, or add <span class="tt">--start-in 5</span>.</p>
-<ul>
-<li>The follower waits on the first frame, starts when the leader starts, joins at the right frame if it is started late, and stops when the leader stops.</li>
-<li>The leader sends its position 10 times a second. The follower corrects itself when it is more than 1.5 frames off. The two Macs' clocks do not need to agree.</li>
-<li>Keys pressed on the leader (<kbd>t</kbd> <kbd>b</kbd> <kbd>k</kbd> <kbd>g</kbd>/<kbd>h</kbd> <kbd>c</kbd>) change both projectors.</li>
-</ul>
-<p>See <a class="el" href="classstitcher_1_1sync_1_1_sync_leader.html" title="Sends this Mac&#39;s playback position to the follower.">stitcher::sync::SyncLeader</a> and <a class="el" href="classstitcher_1_1sync_1_1_sync_follower.html" title="Receives the leader&#39;s position in a background thread.">stitcher::sync::SyncFollower</a> for the message format.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
-Without a network</h2>
-<p>Give both Macs the same start time. Their clocks must be correct (automatic time on).</p>
-<div class="fragment"><div class="line">python main.py settings.video.json --side left  --start-at 14:30:00</div>
-<div class="line">python main.py settings.video.json --side right --start-at 14:30:00</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
-"Two videos" mode</h2>
-<p>Cut the video once into two blended projector videos; each Mac then plays its own file with almost no processing. The files also play in any video player.</p>
-<div class="fragment"><div class="line">python tools/export_side_videos.py settings.video.json --out out</div>
-<div class="line">python main.py settings.video.json --side left  --prerendered out/left.mp4 --leader &lt;IP&gt;</div>
-<div class="line">python main.py settings.video.json --side right --prerendered out/right.mp4 --follower</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
-Settings fingerprint</h2>
-<p>Each run prints a settings fingerprint. It must be the same on both Macs. If it is not, w, d, gamma, curve or the video (size, length, fps) differ and the seam will not line up. The follower prints a warning when the leader's fingerprint differs.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
-Keys while running</h1>
-<table class="markdownTable">
+2. Show the result</h1>
+<div class="fragment"><div class="line">python3 main.py show --side left --what original --offset-x 1470   # before: bright band</div>
+<div class="line">python3 main.py show --side left --what blended  --offset-x 1470   # after</div>
+</div><!-- fragment --><p>Any key closes the picture.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
+3. Tune, if a band is still visible</h1>
+<div class="fragment"><div class="line">python3 main.py tune --side left --offset-x 1470</div>
+</div><!-- fragment --><table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Key  </th><th class="markdownTableHeadNone">Action  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><kbd>t</kbd>  </td><td class="markdownTableBodyNone">Test pattern: grid → white → gray → off (through the normal blend)  </td></tr>
+<td class="markdownTableBodyNone"><kbd>a</kbd> / <kbd>d</kbd>  </td><td class="markdownTableBodyNone">Overlap −1 / +1 px  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><kbd>b</kbd>  </td><td class="markdownTableBodyNone">Blend on/off (shows the seam)  </td></tr>
+<td class="markdownTableBodyNone"><kbd>A</kbd> / <kbd>D</kbd>  </td><td class="markdownTableBodyNone">Overlap −10 / +10 px  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><kbd>k</kbd>  </td><td class="markdownTableBodyNone">Keystone on/off  </td></tr>
+<td class="markdownTableBodyNone"><kbd>g</kbd> / <kbd>h</kbd>  </td><td class="markdownTableBodyNone">Gamma −0.1 / +0.1  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><kbd>g</kbd> / <kbd>h</kbd>  </td><td class="markdownTableBodyNone">Projector gamma −/+ 0.1  </td></tr>
+<td class="markdownTableBodyNone"><kbd>t</kbd>  </td><td class="markdownTableBodyNone">Show or hide the values on the picture  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><kbd>c</kbd>  </td><td class="markdownTableBodyNone">Blend curve: smoothstep ↔ linear  </td></tr>
+<td class="markdownTableBodyNone"><kbd>s</kbd> or <kbd>S</kbd>  </td><td class="markdownTableBodyNone">Save <span class="tt">overlap_px</span> and <span class="tt">gamma</span> to <span class="tt">config.json</span> and close  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><kbd>f</kbd>  </td><td class="markdownTableBodyNone">Full screen on/off  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><kbd>Space</kbd> / <kbd>Enter</kbd>  </td><td class="markdownTableBodyNone">Start the video (no shared start, not a follower)  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><kbd>q</kbd> / <kbd>Esc</kbd>  </td><td class="markdownTableBodyNone">Quit  </td></tr>
+<td class="markdownTableBodyNone"><kbd>Esc</kbd>  </td><td class="markdownTableBodyNone">Close without saving  </td></tr>
 </table>
-<p>When you have found the best gamma, write it into the settings file on both Macs.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
-Command line options</h1>
+<p>A bright band means the gamma is too high or the overlap too small; a dark band means the opposite. Copy the saved values into <span class="tt">config.json</span> on the other laptop, then run <span class="tt">prepare</span> and <span class="tt">show</span> again.</p>
+<dl class="section note"><dt>Note</dt><dd><span class="tt">tune</span> always shows the measured-mode mask. In geometry mode use it for the gamma only, and keep using <span class="tt">prepare --geometry</span>.</dd></dl>
+<h1 class="doxsection"><a class="anchor" id="offset_x"></a>
+Window position</h1>
+<p><span class="tt">--offset-x</span> is the x position of the projector's screen on the desktop. It only chooses where the window opens.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Option  </th><th class="markdownTableHeadNone">Meaning  </th></tr>
+<th class="markdownTableHeadNone">Projector is  </th><th class="markdownTableHeadNone"><span class="tt">--offset-x</span>  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">settings</span>  </td><td class="markdownTableBodyNone">Settings JSON file (first argument)  </td></tr>
+<td class="markdownTableBodyNone">to the right of the main display  </td><td class="markdownTableBodyNone">Width of the main display, e.g. <span class="tt">1470</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">--side left\|right\|both</span>  </td><td class="markdownTableBodyNone">Projector(s) to drive; overrides <span class="tt">side</span> in the settings  </td></tr>
+<td class="markdownTableBodyNone">to the left of the main display  </td><td class="markdownTableBodyNone">Minus the projector's width, e.g. <span class="tt">-1280</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">--preview</span>  </td><td class="markdownTableBodyNone">Simulated wall (both halves added in light) in one window  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">--save DIR</span>  </td><td class="markdownTableBodyNone">Pictures: write the frames as PNG to DIR and quit  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">--no-blend</span>  </td><td class="markdownTableBodyNone">Start with the edge fade off  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">--no-keystone</span>  </td><td class="markdownTableBodyNone">Start with the perspective warp off  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">--windowed</span>  </td><td class="markdownTableBodyNone">Normal windows, not full screen  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">--screen N</span>  </td><td class="markdownTableBodyNone">Use the N-th external screen (0 = leftmost) for a single side  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">--start-at TIME</span>  </td><td class="markdownTableBodyNone">Video: shared start time, e.g. <span class="tt">14:30:05</span> (local)  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">--start-in SEC</span>  </td><td class="markdownTableBodyNone">Video: start SEC seconds from now  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">--leader PEER_IP</span>  </td><td class="markdownTableBodyNone">Video: send the playback position to this Mac  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">--follower</span>  </td><td class="markdownTableBodyNone">Video: follow the leader Mac's position  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">--port N</span>  </td><td class="markdownTableBodyNone">Video: UDP port for the sync (default 50555)  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">--prerendered VIDEO</span>  </td><td class="markdownTableBodyNone">Video: play this side's already-blended video as it is  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">--max-seconds SEC</span>  </td><td class="markdownTableBodyNone">Stop by itself after this many seconds  </td></tr>
+<td class="markdownTableBodyNone">mirrored, or the only screen  </td><td class="markdownTableBodyNone"><span class="tt">0</span> (default)  </td></tr>
 </table>
-<p>Exit codes: 0 ok, 1 file could not be read, 2 wrong settings or options. <span class="tt">python <a class="el" href="main_8py.html" title="Command line entry point: pictures and videos, one or two Macs.">main.py</a> --help</span> prints the same list (see build_parser() in <a class="el" href="main_8py.html" title="Command line entry point: pictures and videos, one or two Macs.">main.py</a>). </p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
+Command line options</h1>
+<div class="fragment"><div class="line">python3 main.py [--config config.json] [--out images] &lt;command&gt; [options]</div>
+</div><!-- fragment --><table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Command  </th><th class="markdownTableHeadNone">Options  </th><th class="markdownTableHeadNone">What it does  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">prepare</span>  </td><td class="markdownTableBodyNone"><span class="tt">--image PATH</span>, <span class="tt">--overlap-px N</span>, <span class="tt">--geometry</span>  </td><td class="markdownTableBodyNone">Builds masks, blended pictures and previews  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">pattern</span>  </td><td class="markdownTableBodyNone"><span class="tt">--side</span>, <span class="tt">--offset-x N</span>, <span class="tt">--save FILE</span>  </td><td class="markdownTableBodyNone">Shows the ruler, or writes it to a file  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">tune</span>  </td><td class="markdownTableBodyNone"><span class="tt">--side</span>, <span class="tt">--offset-x N</span>, <span class="tt">--image PATH</span>  </td><td class="markdownTableBodyNone">Changes overlap and gamma with keys  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">show</span>  </td><td class="markdownTableBodyNone"><span class="tt">--side</span>, <span class="tt">--offset-x N</span>, <span class="tt">--what original\|blended\|pattern</span>, <span class="tt">--image PATH</span>  </td><td class="markdownTableBodyNone">Shows one side full-screen  </td></tr>
+</table>
+<p><span class="tt">--side</span> is <span class="tt">left</span> or <span class="tt">right</span> and is required. The default picture is <span class="tt">images/original/panorama_lake.jpg</span>. Exit codes: 0 ok, 1 the picture could not be read, 2 wrong options. The options are defined in build_parser() in <a class="el" href="main_8py.html" title="Entry point of the two-projector blending program.">main.py</a>.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
+Output files</h1>
+<p><span class="tt">prepare</span> writes into <span class="tt">images/</span> (or the <span class="tt">--out</span> folder):</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">File  </th><th class="markdownTableHeadNone">Content  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">left/left_1_original.png</span>, <span class="tt">right/right_1_original.png</span>  </td><td class="markdownTableBodyNone">Picture for each projector, not blended  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">left/left_2_blended.png</span>, <span class="tt">right/right_2_blended.png</span>  </td><td class="markdownTableBodyNone">Picture for each projector, blended  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">masks/left_mask.png</span>, <span class="tt">masks/right_mask.png</span>  </td><td class="markdownTableBodyNone">Blending masks  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">masks/*_mask_typeA_step.png</span>  </td><td class="markdownTableBodyNone">Step masks (geometry mode only)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">preview/preview_1_no_blending.png</span>, <span class="tt">preview/preview_2_blended.png</span>  </td><td class="markdownTableBodyNone">Simulated screen  </td></tr>
+</table>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

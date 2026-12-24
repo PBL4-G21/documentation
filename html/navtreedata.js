@@ -25,7 +25,7 @@
 var NAVTREE =
 [
   [ "OverLap", "index.html", [
-    [ "Two-Projector Stitching", "index.html", null ],
+    [ "Two-Projector Alpha Blending", "index.html", null ],
     [ "Setup", "setup.html", null ],
     [ "Running", "running.html", null ],
     [ "Settings", "settings_ref.html", null ],
@@ -34,7 +34,12 @@ var NAVTREE =
     [ "Writing docs", "writing_docs.html", null ],
     [ "Team", "team.html", null ],
     [ "Packages", "namespaces.html", [
-      [ "Package List", "namespaces.html", "namespaces_dup" ]
+      [ "Package List", "namespaces.html", "namespaces_dup" ],
+      [ "Package Members", "namespacemembers.html", [
+        [ "All", "namespacemembers.html", null ],
+        [ "Functions", "namespacemembers_func.html", null ],
+        [ "Variables", "namespacemembers_vars.html", null ]
+      ] ]
     ] ],
     [ "Classes", "annotated.html", [
       [ "Class List", "annotated.html", "annotated_dup" ],

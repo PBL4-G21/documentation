@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['default_5ffps_0',['DEFAULT_FPS',['../classstitcher_1_1video__source_1_1_video_source.html#a9f78ce0b473dc908529cd11181500116',1,'stitcher::video_source::VideoSource']]],
-  ['default_5fport_1',['DEFAULT_PORT',['../sync_8py.html#a6001f955ebe207fba1b3a40ddbd026ce',1,'stitcher::sync']]]
+  ['height_0',['height',['../classpbl4__g2_1_1pattern__output_1_1_pattern_output.html#afd4fac2649826cf0826692fd15dd232e',1,'pbl4_g2::pattern_output.PatternOutput.height'],['../classpbl4__g2_1_1projector_1_1_projector.html#a501d25804192c67a0ceb9082501667f4',1,'pbl4_g2::projector.Projector.height']]]
 ];

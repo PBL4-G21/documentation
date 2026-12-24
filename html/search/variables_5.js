@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['follower_5ffp_0',['follower_fp',['../classstitcher_1_1sync_1_1_sync_leader.html#a6fded8698e942919cef043c43a9df1c6',1,'stitcher::sync::SyncLeader']]]
+  ['image_0',['image',['../classpbl4__g2_1_1image__output_1_1_image_output.html#a93f3dc5166a33eca46325dab7db44bab',1,'pbl4_g2::image_output::ImageOutput']]]
 ];

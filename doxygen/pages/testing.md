@@ -3,41 +3,21 @@ Testing {#testing}
 
 [TOC]
 
-# Automated tests
+There are no automated tests in `image_blending_pbl4`. The checks below were done by hand.
 
-```bash
-pytest          # 66 tests
-```
+# Checks
 
-| File | What it checks |
-|---|---|
-| `tests/test_stitcher.py` | Geometry, blend (light sums to 1), keystone, settings, no seam on the simulated wall |
-| `tests/test_image_tools.py` | Single warp, live keys, test patterns, keystone editor, settings file updates, screen choice, command line, fingerprint |
-| `tests/test_video.py` | Video player with fake windows; real UDP leader/follower on one computer |
-
-The video tests include a follower that starts 1.5 s late with a clock 7 s wrong, live keys
-reaching the follower, and the leader's position staying current when rendering is slow.
-
-# Tried by hand
-
-| Test | Where | Result |
+| Check | Where | Result |
 |---|---|---|
-| Leader and follower over localhost | One MacBook, windowed | <span class="ol-ok">Passed</span>: in step, no skipped frames, follower stopped with the leader |
-| Pre-rendered videos, late-joining follower | One MacBook | <span class="ol-ok">Passed</span> |
-| Full screen on the built-in screen, <kbd>f</kbd> toggle | One MacBook | <span class="ol-ok">Passed</span>: opens, toggles, closes cleanly |
-| Full screen on the projectors (external screens) | Room | <span class="ol-open">Not yet tested</span> |
-| Two separate Macs over the university network | Room | <span class="ol-open">Not yet tested</span> |
-| macOS firewall prompt on the follower | Room | <span class="ol-open">Not yet tested</span> |
-| Real w and d values, keystone | Room | <span class="ol-open">Not yet tested</span> |
-
-On Wi-Fi with uneven delays the follower may correct itself more often; the count is
-printed at the end. Use a cable if it is high.
+| `prepare` in measured and geometry mode, `pattern --save` for both sides | One Mac, no projector | <span class="ol-ok">Passed</span>: files identical before and after adding the comments (2026-12-24) |
+| Geometry mode on the projectors | Room | <span class="ol-ok">Used</span>: reported in the README of `image_blending_pbl4` |
+| Gamma chosen with `tune` | Room | <span class="ol-ok">Used</span>: 1.8, chosen by eye (same README) |
 
 # Recording a room test
 
-Write each projector test as a row in the table above: what was tested, where, the result,
-and a photo of the wall. Put photos in `assets/` and show them with
+Add a row to the table: what was tested, where, the result and the date. To show a photo, put it
+in `documentation/doxygen/photos`, add that folder to `IMAGE_PATH` in the Doxyfile and write
 
 ```
-\image html wall-test-2026-12-18.jpg "Grid through the overlap, w = 134 cm, d = 108 cm" width=80%
+\image html wall-test.jpg "Blended picture, gamma 1.8" width=80%
 ```

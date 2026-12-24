@@ -1,13 +1,11 @@
 var searchData=
 [
-  ['read_0',['read',['../classstitcher_1_1image__source_1_1_image_source.html#a17517e2991062624f26f7778cb0c36f4',1,'stitcher::image_source::ImageSource']]],
-  ['region_1',['region',['../classstitcher_1_1geometry_1_1_geometry.html#a8d9614279529b9c79521b6ac46649aa3',1,'stitcher::geometry::Geometry']]],
-  ['render_2',['render',['../classstitcher_1_1pipeline_1_1_pipeline.html#a4b3f8a64942e1819387cbe4f57bb7718',1,'stitcher::pipeline::Pipeline']]],
-  ['render_5ffile_3',['render_file',['../classstitcher_1_1pipeline_1_1_pipeline.html#ad45739434e77625cefb0817535a9e8c8',1,'stitcher::pipeline::Pipeline']]],
-  ['render_5fpattern_4',['render_pattern',['../classstitcher_1_1pipeline_1_1_pipeline.html#a0223866f611ed35ca450a0bab5cdc58c',1,'stitcher::pipeline::Pipeline']]],
-  ['render_5fwall_5',['render_wall',['../classstitcher_1_1pipeline_1_1_pipeline.html#a6d083f29acabd3501f58230c0956dbf0',1,'stitcher::pipeline::Pipeline']]],
-  ['reset_6',['reset',['../classstitcher_1_1keystone__editor_1_1_keystone_editor.html#a37c04990853e60f1f022c5642871a420',1,'stitcher::keystone_editor::KeystoneEditor']]],
-  ['run_7',['run',['../classstitcher_1_1player_1_1_video_player.html#a24db0c24b050cba02d33583fa81c5ea4',1,'stitcher::player::VideoPlayer']]],
-  ['run_5fimage_8',['run_image',['../main_8py.html#a84fa6839220bc633536426936210f24e',1,'main']]],
-  ['run_5fvideo_9',['run_video',['../main_8py.html#a03a69e268e40044e335956a2955e97a8',1,'main']]]
+  ['save_5fmask_0',['save_mask',['../namespacepbl4__g2_1_1blending__app.html#addb95dad9d41cad187897ceebe8c5b40',1,'pbl4_g2::blending_app']]],
+  ['save_5ftuning_1',['save_tuning',['../classpbl4__g2_1_1configurator_1_1_configurator.html#a20e17deefe29546dc5c02edbb2f3cd59',1,'pbl4_g2::configurator::Configurator']]],
+  ['screen_5fpoints_2',['screen_points',['../classpbl4__g2_1_1projector_1_1_projector.html#acc376f298937be0dc3f38a34b55a46c8',1,'pbl4_g2::projector::Projector']]],
+  ['screen_5fto_5fpixel_3',['screen_to_pixel',['../classpbl4__g2_1_1projector_1_1_projector.html#a3a845059f843e3ce4acb2c1868d5cd9d',1,'pbl4_g2::projector::Projector']]],
+  ['show_4',['show',['../classpbl4__g2_1_1blending__app_1_1_blending_app.html#a6b54d0d8dd31405cc6b1fcb7057dc53c',1,'pbl4_g2::blending_app::BlendingApp']]],
+  ['show_5fframe_5',['show_frame',['../classpbl4__g2_1_1projector__output_1_1_projector_output.html#ace70d6e82a44ef7ff01308f57a91235e',1,'pbl4_g2::projector_output::ProjectorOutput']]],
+  ['split_6',['split',['../classpbl4__g2_1_1image__splitter_1_1_image_splitter.html#a6e6a12c1eb01b243833e1fc1b749306e',1,'pbl4_g2::image_splitter::ImageSplitter']]],
+  ['split_5fby_5foverlap_7',['split_by_overlap',['../classpbl4__g2_1_1image__splitter_1_1_image_splitter.html#ad41ff325893737969b7479f008913c04',1,'pbl4_g2::image_splitter::ImageSplitter']]]
 ];

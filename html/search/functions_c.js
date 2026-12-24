@@ -1,11 +1,8 @@
 var searchData=
 [
-  ['parse_0',['parse',['../classstitcher_1_1side_1_1_side.html#af27f0c7250362b978f419ab19e182a51',1,'stitcher::side::Side']]],
-  ['parse_5fstart_5ftime_1',['parse_start_time',['../clock_8py.html#a5650f3e073acdff66f50a2882cd7813a',1,'stitcher::clock']]],
-  ['pattern_5fcanvas_2',['pattern_canvas',['../classstitcher_1_1pipeline_1_1_pipeline.html#ae8e6c30ac85304a49375ab1963931500',1,'stitcher::pipeline::Pipeline']]],
-  ['place_3',['place',['../classstitcher_1_1keystone__editor_1_1_keystone_editor.html#a5f1ac8216c1de262dcdb29f78d1d9616',1,'stitcher::keystone_editor::KeystoneEditor']]],
-  ['poll_5fkey_4',['poll_key',['../display_8py.html#a79af19d309a48881aebbb5f26ed03ffa',1,'stitcher::display']]],
-  ['position_5',['position',['../classstitcher_1_1clock_1_1_playback_clock.html#a32241de804a77a14e89fc0ab394aee35',1,'stitcher::clock::PlaybackClock']]],
-  ['print_5ffingerprint_6',['print_fingerprint',['../main_8py.html#ac2b4672ccda22f99c538b29872fa64eb',1,'main']]],
-  ['projector_5fscreens_7',['projector_screens',['../screens_8py.html#a479da9c14d79a7c496583f6fb6bbfaae',1,'stitcher::screens']]]
+  ['read_5fimage_0',['read_image',['../classpbl4__g2_1_1blending__app_1_1_blending_app.html#aac5553cf36fd052dc35212b9e49df10e',1,'pbl4_g2::blending_app::BlendingApp']]],
+  ['render_1',['render',['../classpbl4__g2_1_1screen__simulator_1_1_screen_simulator.html#a9fae68a32bd6f9da9f426ad9dc099c1a',1,'pbl4_g2::screen_simulator::ScreenSimulator']]],
+  ['render_5fmeasured_2',['render_measured',['../classpbl4__g2_1_1screen__simulator_1_1_screen_simulator.html#ac9411ced74ab790764350ed4fa74b5c7',1,'pbl4_g2::screen_simulator::ScreenSimulator']]],
+  ['resolution_3',['resolution',['../classpbl4__g2_1_1configurator_1_1_configurator.html#aa60f89904af014132a9fd756a1cb5ccf',1,'pbl4_g2::configurator::Configurator']]],
+  ['run_4',['run',['../classpbl4__g2_1_1image__output_1_1_image_output.html#a7233892c6d0768fca93005f96a95b4d2',1,'pbl4_g2::image_output.ImageOutput.run()'],['../classpbl4__g2_1_1pattern__output_1_1_pattern_output.html#a5527707ff5a3b3462b89221709d5d5ce',1,'pbl4_g2::pattern_output.PatternOutput.run()'],['../classpbl4__g2_1_1projector__output_1_1_projector_output.html#aca347f8488759c30caa34ab9c895434a',1,'pbl4_g2::projector_output.ProjectorOutput.run()'],['../classpbl4__g2_1_1tuner__output_1_1_tuner_output.html#a5c6d9c4e983cf9b341d663cbf41f1fbb',1,'pbl4_g2::tuner_output.TunerOutput.run()']]]
 ];

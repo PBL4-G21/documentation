@@ -3,108 +3,91 @@ Running {#running}
 
 [TOC]
 
-All commands are run from the repository folder with the virtual environment active
-(see @ref setup).
+Run all commands from the `image_blending_pbl4` folder, the one with main.py. One laptop drives
+the left projector and one the right: run `--side left` on the left laptop and `--side right` on
+the right one. Set up the room first (see @ref setup).
 
-# Pictures
+The examples use `--offset-x 1470`. Replace it with the value for your screens
+(see [Window position](#offset_x)).
 
-```bash
-python main.py settings.json --side left     # this Mac drives the left projector
-python main.py settings.json --side right    # ... the right one (on the other Mac)
-python main.py settings.json --side both     # one Mac with two projectors plugged in
-```
-
-Pictures have no sync: press the same keys on both Macs.
-
-# Video on two Macs
-
-Both Macs need the repository, the **same settings file** and the **same video file**.
-Only the side differs.
-
-**Mac B (right projector), start it first:**
+# 1. Build the pictures
 
 ```bash
-python main.py settings.video.json --side right --follower
+python3 main.py prepare --geometry     # geometry mode: tape-measure values
+python3 main.py prepare                # measured mode: overlap_px from config.json
 ```
 
-**Mac A (left projector):**
+Run the same command on both laptops, with the same source picture and the same `config.json`.
+Plain `prepare` uses measured mode whenever `overlap_px` is set; if you measured with a tape, use
+`--geometry`.
+
+# 2. Show the result
 
 ```bash
-python main.py settings.video.json --side left --leader <IP of Mac B>
+python3 main.py show --side left --what original --offset-x 1470   # before: bright band
+python3 main.py show --side left --what blended  --offset-x 1470   # after
 ```
 
-Mac A prints `sync: follower connected, settings match`. Press <kbd>Space</kbd> to start,
-or add `--start-in 5`.
+Any key closes the picture.
 
-- The follower waits on the first frame, starts when the leader starts, joins at the right
-  frame if it is started late, and stops when the leader stops.
-- The leader sends its position 10 times a second. The follower corrects itself when it is
-  more than 1.5 frames off. The two Macs' clocks do not need to agree.
-- Keys pressed on the leader (<kbd>t</kbd> <kbd>b</kbd> <kbd>k</kbd> <kbd>g</kbd>/<kbd>h</kbd> <kbd>c</kbd>)
-  change both projectors.
-
-See stitcher::sync::SyncLeader and stitcher::sync::SyncFollower for the message format.
-
-## Without a network
-
-Give both Macs the same start time. Their clocks must be correct (automatic time on).
+# 3. Tune, if a band is still visible
 
 ```bash
-python main.py settings.video.json --side left  --start-at 14:30:00
-python main.py settings.video.json --side right --start-at 14:30:00
+python3 main.py tune --side left --offset-x 1470
 ```
-
-## "Two videos" mode
-
-Cut the video once into two blended projector videos; each Mac then plays its own file with
-almost no processing. The files also play in any video player.
-
-```bash
-python tools/export_side_videos.py settings.video.json --out out
-python main.py settings.video.json --side left  --prerendered out/left.mp4 --leader <IP>
-python main.py settings.video.json --side right --prerendered out/right.mp4 --follower
-```
-
-## Settings fingerprint
-
-Each run prints a settings fingerprint. It must be the same on both Macs. If it is not,
-w, d, gamma, curve or the video (size, length, fps) differ and the seam will not line up.
-The follower prints a warning when the leader's fingerprint differs.
-
-# Keys while running
 
 | Key | Action |
 |---|---|
-| <kbd>t</kbd> | Test pattern: grid → white → gray → off (through the normal blend) |
-| <kbd>b</kbd> | Blend on/off (shows the seam) |
-| <kbd>k</kbd> | Keystone on/off |
-| <kbd>g</kbd> / <kbd>h</kbd> | Projector gamma −/+ 0.1 |
-| <kbd>c</kbd> | Blend curve: smoothstep ↔ linear |
-| <kbd>f</kbd> | Full screen on/off |
-| <kbd>Space</kbd> / <kbd>Enter</kbd> | Start the video (no shared start, not a follower) |
-| <kbd>q</kbd> / <kbd>Esc</kbd> | Quit |
+| <kbd>a</kbd> / <kbd>d</kbd> | Overlap −1 / +1 px |
+| <kbd>A</kbd> / <kbd>D</kbd> | Overlap −10 / +10 px |
+| <kbd>g</kbd> / <kbd>h</kbd> | Gamma −0.1 / +0.1 |
+| <kbd>t</kbd> | Show or hide the values on the picture |
+| <kbd>s</kbd> or <kbd>S</kbd> | Save `overlap_px` and `gamma` to `config.json` and close |
+| <kbd>Esc</kbd> | Close without saving |
 
-When you have found the best gamma, write it into the settings file on both Macs.
+A bright band means the gamma is too high or the overlap too small; a dark band means the
+opposite. Copy the saved values into `config.json` on the other laptop, then run `prepare` and
+`show` again.
+
+\note `tune` always shows the measured-mode mask. In geometry mode use it for the gamma only,
+and keep using `prepare --geometry`.
+
+# Window position {#offset_x}
+
+`--offset-x` is the x position of the projector's screen on the desktop. It only chooses where the
+window opens.
+
+| Projector is | `--offset-x` |
+|---|---|
+| to the right of the main display | Width of the main display, e.g. `1470` |
+| to the left of the main display | Minus the projector's width, e.g. `-1280` |
+| mirrored, or the only screen | `0` (default) |
 
 # Command line options
 
-| Option | Meaning |
-|---|---|
-| `settings` | Settings JSON file (first argument) |
-| `--side left\|right\|both` | Projector(s) to drive; overrides `side` in the settings |
-| `--preview` | Simulated wall (both halves added in light) in one window |
-| `--save DIR` | Pictures: write the frames as PNG to DIR and quit |
-| `--no-blend` | Start with the edge fade off |
-| `--no-keystone` | Start with the perspective warp off |
-| `--windowed` | Normal windows, not full screen |
-| `--screen N` | Use the N-th external screen (0 = leftmost) for a single side |
-| `--start-at TIME` | Video: shared start time, e.g. `14:30:05` (local) |
-| `--start-in SEC` | Video: start SEC seconds from now |
-| `--leader PEER_IP` | Video: send the playback position to this Mac |
-| `--follower` | Video: follow the leader Mac's position |
-| `--port N` | Video: UDP port for the sync (default 50555) |
-| `--prerendered VIDEO` | Video: play this side's already-blended video as it is |
-| `--max-seconds SEC` | Stop by itself after this many seconds |
+```bash
+python3 main.py [--config config.json] [--out images] <command> [options]
+```
 
-Exit codes: 0 ok, 1 file could not be read, 2 wrong settings or options. `python main.py --help`
-prints the same list (see build_parser() in main.py).
+| Command | Options | What it does |
+|---|---|---|
+| `prepare` | `--image PATH`, `--overlap-px N`, `--geometry` | Builds masks, blended pictures and previews |
+| `pattern` | `--side`, `--offset-x N`, `--save FILE` | Shows the ruler, or writes it to a file |
+| `tune` | `--side`, `--offset-x N`, `--image PATH` | Changes overlap and gamma with keys |
+| `show` | `--side`, `--offset-x N`, `--what original\|blended\|pattern`, `--image PATH` | Shows one side full-screen |
+
+`--side` is `left` or `right` and is required. The default picture is
+`images/original/panorama_lake.jpg`. Exit codes: 0 ok, 1 the picture could not be read, 2 wrong
+options. The options are defined in build_parser() in main.py.
+
+# Output files
+
+`prepare` writes into `images/` (or the `--out` folder):
+
+| File | Content |
+|---|---|
+| `left/left_1_original.png`, `right/right_1_original.png` | Picture for each projector, not blended |
+| `left/left_2_blended.png`, `right/right_2_blended.png` | Picture for each projector, blended |
+| `masks/left_mask.png`, `masks/right_mask.png` | Blending masks |
+| `masks/*_mask_typeA_step.png` | Step masks (geometry mode only) |
+| `preview/preview_1_no_blending.png`, `preview/preview_2_blended.png` | Simulated screen |

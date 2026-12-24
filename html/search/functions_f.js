@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['to_5flist_0',['to_list',['../classstitcher_1_1keystone__editor_1_1_keystone_editor.html#a4358334da22164f92194e5ed55552a17',1,'stitcher::keystone_editor::KeystoneEditor']]],
-  ['toggle_5ffullscreen_1',['toggle_fullscreen',['../classstitcher_1_1display_1_1_projector_window.html#ab985a53f3c50d59f518851a931da80b0',1,'stitcher::display::ProjectorWindow']]]
+  ['update_5fjson_0',['update_json',['../classpbl4__g2_1_1configurator_1_1_configurator.html#a2f76624e5640b8e1cbd4327f3449832d',1,'pbl4_g2::configurator::Configurator']]],
+  ['update_5fprojectors_1',['update_projectors',['../classpbl4__g2_1_1configurator_1_1_configurator.html#abb2b244de96bd7471ee46cd4067df4f6',1,'pbl4_g2::configurator::Configurator']]]
 ];

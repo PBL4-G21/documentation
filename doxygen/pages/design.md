@@ -3,85 +3,111 @@ Design {#design}
 
 [TOC]
 
-The UML diagrams are drawn in Astah (`docs/uml/G2-1_UML.asta`) by the UML Designer and
-exported as PNG into `docs/uml`. Re-export them there and rebuild the docs to update this page.
+The UML diagrams are in the `uml_diagrams` repository: `PBL4_G2_UMLDiagram.asta` and one PNG
+per diagram. The Python files in `pbl4_g2/` were generated from the class diagrams with M+ and
+then filled with our code. Doxygen copies the PNGs from `uml_diagrams`, so rebuild these pages
+after a diagram changes.
 
 # Use cases
 
-\image html UseCase.png "Use cases: who runs the system and what they do" width=90%
+\image html UseCase.png "Use cases: what the operator does with the system" width=90%
 
 # Classes
 
-\image html Class_Overview.png "Class overview" width=100%
+\image html Class_Overview.png "Class overview: the whole program" width=100%
 
-StitcherApp (main.py) creates every object and connects them. The two detailed views
-below split the classes by job.
+pbl4_g2::blending_app::BlendingApp creates every other object. The two detailed views split
+the classes by job.
 
-\image html Class_ImageBlending.png "Image blending classes" width=100%
+\image html Class_Geometry.png "Geometry: the calculation classes" width=100%
 
-\image html Class_VideoPlayback.png "Video playback classes" width=100%
+\image html Class_AppOutput.png "Application and projector output" width=100%
 
-# Showing a picture
+pbl4_g2::projector_output::ProjectorOutput is the abstract parent of the three windows
+pbl4_g2::image_output::ImageOutput, pbl4_g2::pattern_output::PatternOutput and
+pbl4_g2::tuner_output::TunerOutput. Each child implements `run()`.
 
-\image html Activity_ShowPicture.png "Activity: show a picture" width=70%
+# From the picture file to the projectors
 
-\image html Communication_ShowPicture.png "Communication: objects working together to show one picture" width=100%
+\image html Activity_ShowBlendedImage.png "Activity: show a blended image" width=70%
 
-# Playing a video on two Macs
+\image html Communication_PrepareAndShow.png "Communication: objects working together in prepare and show" width=100%
 
-\image html Activity_PlayVideo.png "Activity: play a video" width=70%
-
-\image html Sequence_VideoSync.png "Sequence: leader and follower keep the same frame" width=100%
-
-The leader sends its position about 10 times a second (stitcher::sync::SyncLeader). The
-follower moves its stitcher::clock::PlaybackClock when it is more than 1.5 frames off
-(stitcher::sync::SyncFollower). Only positions are sent, so the clocks of the two Macs
-do not have to agree.
-
-\image html Deployment.png "Deployment: two Macs, two projectors, one cable" width=90%
+\image html Deployment.png "Deployment: one laptop per projector" width=90%
 
 # Overlap
 
-Both pictures are the same size, side by side, at the same height:
+`prepare` can get the overlap in two ways. They do not update each other.
+
+| | Geometry mode | Measured mode |
+|---|---|---|
+| Input | Tape-measure values in the `measured` block | `overlap_px` in `config.json`, or `--overlap-px` |
+| Command | `prepare --geometry` | `prepare` when an overlap is set |
+| Masks | pbl4_g2::mask_generator::MaskGenerator::generate() | pbl4_g2::mask_generator::MaskGenerator::from_overlap_pixels() |
+| Cutting | pbl4_g2::image_splitter::ImageSplitter::split() | pbl4_g2::image_splitter::ImageSplitter::split_by_overlap() |
+
+In measured mode the two pictures lie side by side at the same height:
 
 ```
-|<------------- w ------------->|
+|<----------- width ----------->|
 |   left picture                |
-            |<------------- w ------------->|
-            |   right picture               |
-|<--- d --->|<-- o = w - d -->|
+                    |<----------- width ----------->|
+                    |   right picture               |
+                    |<-overlap->|
 ```
 
 <div class="ol-eq">
-o [cm] = w − d<br/>
-o [px] = o [cm] · resX / w<br/>
-canvas width [px] = 2 · resX − o [px]
+screen width [px] = 2 · width − overlap_px
 </div>
 
-See stitcher::geometry::Geometry.
+# Geometry
 
-# Blend
+The screen is the plane z = 0, x points right, y points down, and the projectors sit at
+z < 0 facing +z. All lengths are in metres. Each projector is a pinhole model: a pixel is a ray
+from the lens.
 
-A projector turns pixel value v (0..1) into light v<sup>γ</sup>. The **light** of the
-two projectors has to add up to 1 everywhere in the overlap, so the light ramp r(t) is
-chosen first and then turned into a pixel weight:
+- **Forward ray tracing** finds the screen point each pixel lights
+  (pbl4_g2::projector::Projector::screen_points()).
+- **Inverse ray tracing** finds the pixel that lights a given screen point
+  (pbl4_g2::projector::Projector::screen_to_pixel()).
 
 <div class="ol-eq">
-light_left(t) + light_right(t) = 1 &nbsp;<span>t = 0..1 across the overlap</span><br/>
-r(t) + r(1 − t) = 1 &nbsp;<span>true for linear r(t) = t and smoothstep r(t) = 3t² − 2t³</span><br/>
-weight = r(t)<sup>1/γ</sup>
+throw ratio = distance to screen / width of the projected picture<br/>
+overlap [px] ≈ (picture width − lens distance) / picture width · resolution width
 </div>
 
-With γ = 1 the overlap looks too dark. See stitcher::blend_mask::BlendMask.
+The model assumes both projectors are level, at the same height and pointing straight at the
+screen, with no lens shift or keystone.
 
-# Keystone
+# Masks
 
-Each projector's half is pre-warped with a homography so it lands as a rectangle on the
-wall. The blend mask is warped with the picture, so the fade stays in the overlap.
-See stitcher::keystone::Keystone and stitcher::keystone_editor::KeystoneEditor.
+A mask is a number from 0 to 1 for each projector pixel. Outside the overlap it is 1.
 
-# Video timing
+- **Type A (step):** 1 / number of projectors lighting the point. The hard step stays
+  visible, so it is only saved for comparison.
+- **Type B (smooth):** own distance to the image edge, divided by the sum of the distances
+  of both projectors. Used for the blended pictures in geometry mode.
+- **Measured:** a straight ramp over `overlap_px` columns, mirrored for the right side.
 
-frame = position × fps, from the clock, so a slow Mac skips frames instead of falling
-behind. A follower that is slightly ahead holds its frame instead of seeking back.
-See stitcher::player::VideoPlayer.
+<div class="ol-eq">
+type A = 1 / n<br/>
+type B = d<sub>own</sub> / (d<sub>left</sub> + d<sub>right</sub>)<br/>
+measured (left) = 1 − (i + 0.5) / overlap_px &nbsp;<span>i: column inside the overlap</span>
+</div>
+
+# Gamma
+
+A projector turns pixel value v (0..1) into light v<sup>γ</sup>. The **light** of both
+projectors has to add up to 1, so the mask is corrected last:
+
+<div class="ol-eq">
+mask = share of the light<sup>1/γ</sup>
+</div>
+
+See pbl4_g2::mask_generator::MaskGenerator::apply_gamma().
+
+# Preview
+
+pbl4_g2::screen_simulator::ScreenSimulator turns both pictures into light, adds them and
+turns the sum back into pixel values. It uses the same gamma as the masks, so the preview
+looks right for any gamma. A wrong gamma only shows on the real screen.

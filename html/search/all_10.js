@@ -1,15 +1,12 @@
 var searchData=
 [
-  ['mac_0',['1. Install (each Mac)',['../setup.html#autotoc_md22',1,'']]],
-  ['macs_1',['Macs',['../setup.html#autotoc_md25',1,'4. Network for video on two Macs'],['../design.html#autotoc_md3',1,'Playing a video on two Macs'],['../running.html#autotoc_md11',1,'Video on two Macs']]],
-  ['main_2',['main',['../main_8py.html#a6bad10ae3b3a5bfa2612cfdd6bf6a999',1,'main']]],
-  ['main_2epy_3',['main.py',['../main_8py.html',1,'']]],
-  ['make_5fpattern_4',['make_pattern',['../patterns_8py.html#ad6379f1fbb85bd81249ab6a15a83fe50',1,'stitcher.patterns.make_pattern()'],['../show__test__pattern_8py.html#a7fb77ee93e0cd3c86c55416c2ec8fb21',1,'tools.show_test_pattern.make_pattern()']]],
-  ['make_5ftest_5fvideo_5',['make_test_video',['../make__test__video_8py.html#ac4a1a33fd9a2d05f6acd7e766a7af3f5',1,'tools::make_test_video']]],
-  ['make_5ftest_5fvideo_2epy_6',['make_test_video.py',['../make__test__video_8py.html',1,'']]],
-  ['management_7',['Project management',['../team.html#autotoc_md29',1,'']]],
-  ['map_8',['Code map',['../index.html#autotoc_md9',1,'']]],
-  ['max_5fgrab_5fskip_9',['MAX_GRAB_SKIP',['../classstitcher_1_1video__source_1_1_video_source.html#a9dc47be1ac04fff5681c3581137c3620',1,'stitcher::video_source::VideoSource']]],
-  ['mode_10',['&quot;Two videos&quot; mode',['../running.html#autotoc_md13',1,'']]],
-  ['move_11',['move',['../classstitcher_1_1keystone__editor_1_1_keystone_editor.html#a42de7c4a1c28405c18abea3cdf25ca1b',1,'stitcher::keystone_editor::KeystoneEditor']]]
+  ['offset_5fx_0',['offset_x',['../classpbl4__g2_1_1projector__output_1_1_projector_output.html#aee9b1ada1b70dbbce5df7f4c2aa9763c',1,'pbl4_g2::projector_output::ProjectorOutput']]],
+  ['offset_5fy_1',['offset_y',['../classpbl4__g2_1_1projector__output_1_1_projector_output.html#aee2afad62f154f830dce86fc0ab86def',1,'pbl4_g2::projector_output::ProjectorOutput']]],
+  ['open_5fwindow_2',['open_window',['../classpbl4__g2_1_1projector__output_1_1_projector_output.html#abe83db4be9ac8a1fcd30be1e36394158',1,'pbl4_g2::projector_output::ProjectorOutput']]],
+  ['options_3',['Command line options',['../running.html#autotoc_md13',1,'']]],
+  ['original_4',['ORIGINAL',['../namespacemain.html#a763c3e009f8a33ff1b54d27d458a2540',1,'main']]],
+  ['output_20files_5',['Output files',['../running.html#autotoc_md14',1,'']]],
+  ['output_5fdir_6',['output_dir',['../classpbl4__g2_1_1blending__app_1_1_blending_app.html#af91a4bd7712463640b5ecd3ac00eae96',1,'pbl4_g2::blending_app::BlendingApp']]],
+  ['overlap_7',['Overlap',['../design.html#autotoc_md3',1,'']]],
+  ['overlap_5fpx_8',['overlap_px',['../classpbl4__g2_1_1tuner__output_1_1_tuner_output.html#aeb1db2d86c7339efe45a3b4570995922',1,'pbl4_g2::tuner_output.TunerOutput.overlap_px'],['../classpbl4__g2_1_1configurator_1_1_configurator.html#a7a96e8e97736785c8872f12afa554a0a',1,'pbl4_g2::configurator.Configurator.overlap_px()']]]
 ];

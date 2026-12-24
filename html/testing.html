@@ -43,7 +43,7 @@
   <td id="projectalign">
    <div id="projectname"><a href="index.html" class="ol-wm">Over<em>Lap</em></a><span id="projectnumber">0.1.0</span>
    </div>
-   <div id="projectbrief">Two-projector stitching and edge blending · PBL4 G2-1</div>
+   <div id="projectbrief">Two-projector alpha blending · PBL4 G2-1</div>
   </td>
  </tr>
  </tbody>
@@ -128,46 +128,24 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('testing.html',
   <div class="headertitle"><div class="title">Testing </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="md_docs_2doxygen_2pages_2testing"></a></p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md30"></a>
-Automated tests</h1>
-<div class="fragment"><div class="line">pytest          # 66 tests</div>
-</div><!-- fragment --><table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">File  </th><th class="markdownTableHeadNone">What it checks  </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">tests/test_stitcher.py</span>  </td><td class="markdownTableBodyNone">Geometry, blend (light sums to 1), keystone, settings, no seam on the simulated wall  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">tests/test_image_tools.py</span>  </td><td class="markdownTableBodyNone">Single warp, live keys, test patterns, keystone editor, settings file updates, screen choice, command line, fingerprint  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">tests/test_video.py</span>  </td><td class="markdownTableBodyNone">Video player with fake windows; real UDP leader/follower on one computer  </td></tr>
-</table>
-<p>The video tests include a follower that starts 1.5 s late with a clock 7 s wrong, live keys reaching the follower, and the leader's position staying current when rendering is slow.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md31"></a>
-Tried by hand</h1>
+<div class="textblock"><p><a class="anchor" id="md_doxygen_2pages_2testing"></a></p>
+<p>There are no automated tests in <span class="tt">image_blending_pbl4</span>. The checks below were done by hand.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md26"></a>
+Checks</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Test  </th><th class="markdownTableHeadNone">Where  </th><th class="markdownTableHeadNone">Result  </th></tr>
+<th class="markdownTableHeadNone">Check  </th><th class="markdownTableHeadNone">Where  </th><th class="markdownTableHeadNone">Result  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Leader and follower over localhost  </td><td class="markdownTableBodyNone">One MacBook, windowed  </td><td class="markdownTableBodyNone"><span class="ol-ok">Passed</span>: in step, no skipped frames, follower stopped with the leader  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">prepare</span> in measured and geometry mode, <span class="tt">pattern --save</span> for both sides  </td><td class="markdownTableBodyNone">One Mac, no projector  </td><td class="markdownTableBodyNone"><span class="ol-ok">Passed</span>: files identical before and after adding the comments (2026-12-24)  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Pre-rendered videos, late-joining follower  </td><td class="markdownTableBodyNone">One MacBook  </td><td class="markdownTableBodyNone"><span class="ol-ok">Passed</span>  </td></tr>
+<td class="markdownTableBodyNone">Geometry mode on the projectors  </td><td class="markdownTableBodyNone">Room  </td><td class="markdownTableBodyNone"><span class="ol-ok">Used</span>: reported in the README of <span class="tt">image_blending_pbl4</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Full screen on the built-in screen, <kbd>f</kbd> toggle  </td><td class="markdownTableBodyNone">One MacBook  </td><td class="markdownTableBodyNone"><span class="ol-ok">Passed</span>: opens, toggles, closes cleanly  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Full screen on the projectors (external screens)  </td><td class="markdownTableBodyNone">Room  </td><td class="markdownTableBodyNone"><span class="ol-open">Not yet tested</span>  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Two separate Macs over the university network  </td><td class="markdownTableBodyNone">Room  </td><td class="markdownTableBodyNone"><span class="ol-open">Not yet tested</span>  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">macOS firewall prompt on the follower  </td><td class="markdownTableBodyNone">Room  </td><td class="markdownTableBodyNone"><span class="ol-open">Not yet tested</span>  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Real w and d values, keystone  </td><td class="markdownTableBodyNone">Room  </td><td class="markdownTableBodyNone"><span class="ol-open">Not yet tested</span>  </td></tr>
+<td class="markdownTableBodyNone">Gamma chosen with <span class="tt">tune</span>  </td><td class="markdownTableBodyNone">Room  </td><td class="markdownTableBodyNone"><span class="ol-ok">Used</span>: 1.8, chosen by eye (same README)  </td></tr>
 </table>
-<p>On Wi-Fi with uneven delays the follower may correct itself more often; the count is printed at the end. Use a cable if it is high.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md32"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md27"></a>
 Recording a room test</h1>
-<p>Write each projector test as a row in the table above: what was tested, where, the result, and a photo of the wall. Put photos in <span class="tt">assets/</span> and show them with</p>
-<div class="fragment"><div class="line">\image html wall-test-2026-12-18.jpg &quot;Grid through the overlap, w = 134 cm, d = 108 cm&quot; width=80%</div>
+<p>Add a row to the table: what was tested, where, the result and the date. To show a photo, put it in <span class="tt">documentation/doxygen/photos</span>, add that folder to <span class="tt">IMAGE_PATH</span> in the Doxyfile and write</p>
+<div class="fragment"><div class="line">\image html wall-test.jpg &quot;Blended picture, gamma 1.8&quot; width=80%</div>
 </div><!-- fragment --> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

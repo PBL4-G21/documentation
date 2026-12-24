@@ -1,13 +1,10 @@
 var searchData=
 [
-  ['_5f_5finit_5f_5f_0',['__init__',['../classstitcher_1_1blend__mask_1_1_blend_mask.html#a94d03a36946208d5f31757ce88cc1b2d',1,'stitcher.blend_mask.BlendMask.__init__()'],['../classstitcher_1_1clock_1_1_playback_clock.html#a8f5efaa23e1eb8b1cc1ba3eb52020c50',1,'stitcher.clock.PlaybackClock.__init__()'],['../classstitcher_1_1controls_1_1_controls.html#aa124ce2055953cba265e22a6816d6e2d',1,'stitcher.controls.Controls.__init__()'],['../classstitcher_1_1display_1_1_projector_window.html#a6e7b04ed1614208974108a391251f4f2',1,'stitcher.display.ProjectorWindow.__init__()'],['../classstitcher_1_1geometry_1_1_geometry.html#a17c750675bd3c31cf95656d4cb5b1a5a',1,'stitcher.geometry.Geometry.__init__()'],['../classstitcher_1_1image__source_1_1_image_source.html#a01d28f49d4b8c700fdfd2503b788a157',1,'stitcher.image_source.ImageSource.__init__()'],['../classstitcher_1_1keystone_1_1_keystone.html#ac0bb5a42257e1a696d539fb6fc216c13',1,'stitcher.keystone.Keystone.__init__()'],['../classstitcher_1_1keystone__editor_1_1_keystone_editor.html#af7729005bcbefbc5a9c1fefa9b960af0',1,'stitcher.keystone_editor.KeystoneEditor.__init__()'],['../classstitcher_1_1pipeline_1_1_pipeline.html#aee4f505f6dfe14285333b51dfc8b1be3',1,'stitcher.pipeline.Pipeline.__init__()'],['../classstitcher_1_1player_1_1_output.html#aa7a57101a9c8e115f4fdbdc4031ba0eb',1,'stitcher.player.Output.__init__()'],['../classstitcher_1_1player_1_1_video_player.html#aa81b588e5f018c8d6027265680937b0e',1,'stitcher.player.VideoPlayer.__init__()'],['../classstitcher_1_1sync_1_1_sync_leader.html#a8233434848e47d50b42f34d91fa249ad',1,'stitcher.sync.SyncLeader.__init__()'],['../classstitcher_1_1sync_1_1_sync_follower.html#ad68ebddfabe8f003d45dc421324b1647',1,'stitcher.sync.SyncFollower.__init__()'],['../classstitcher_1_1video__source_1_1_video_source.html#a50af00bf838645a25b36c3a67a3bace0',1,'stitcher.video_source.VideoSource.__init__()']]],
-  ['_5fcgpoint_1',['_CGPoint',['../classstitcher_1_1screens_1_1___c_g_point.html',1,'stitcher::screens']]],
-  ['_5fcgrect_2',['_CGRect',['../classstitcher_1_1screens_1_1___c_g_rect.html',1,'stitcher::screens']]],
-  ['_5fcgsize_3',['_CGSize',['../classstitcher_1_1screens_1_1___c_g_size.html',1,'stitcher::screens']]],
-  ['_5ffollow_4',['_follow',['../classstitcher_1_1player_1_1_video_player.html#a134ed91d3f307ac48fb925366c961973',1,'stitcher::player::VideoPlayer']]],
-  ['_5fkeys_5',['_keys',['../classstitcher_1_1player_1_1_video_player.html#aa8ed85d383c748993520a2608f796193',1,'stitcher::player::VideoPlayer']]],
-  ['_5fplan_6',['_plan',['../classstitcher_1_1pipeline_1_1_pipeline.html#a0ab430c2e96dd1c11893815e134ca3db',1,'stitcher::pipeline::Pipeline']]],
-  ['_5fpreshrink_5fbelow_7',['_PRESHRINK_BELOW',['../pipeline_8py.html#aad735dda75590ec781c721dd935b224c',1,'stitcher::pipeline']]],
-  ['_5fwait_5ffor_5fstart_8',['_wait_for_start',['../classstitcher_1_1player_1_1_video_player.html#aefc8aace857129ecab4bef6d29eb3250',1,'stitcher::player::VideoPlayer']]],
-  ['_5fwall_5ftables_9',['_wall_tables',['../classstitcher_1_1pipeline_1_1_pipeline.html#a6ddf0f47d37393e49802dec805f2d625',1,'stitcher::pipeline::Pipeline']]]
+  ['a_20band_20is_20still_20visible_0',['3. Tune, if a band is still visible',['../running.html#autotoc_md12',1,'']]],
+  ['a_20page_1',['Adding a page',['../writing_docs.html#autotoc_md34',1,'']]],
+  ['a_20room_20test_2',['Recording a room test',['../testing.html#autotoc_md27',1,'']]],
+  ['adding_20a_20page_3',['Adding a page',['../writing_docs.html#autotoc_md34',1,'']]],
+  ['alpha_20blending_4',['Two-Projector Alpha Blending',['../index.html',1,'']]],
+  ['apply_5fgamma_5',['apply_gamma',['../classpbl4__g2_1_1mask__generator_1_1_mask_generator.html#a8a748c3a107b3cd07913b10f92c59218',1,'pbl4_g2::mask_generator::MaskGenerator']]],
+  ['apply_5fmask_6',['apply_mask',['../namespacepbl4__g2_1_1image__splitter.html#a1f1ae748b3511d340960a5b3a900e9a0',1,'pbl4_g2::image_splitter']]]
 ];

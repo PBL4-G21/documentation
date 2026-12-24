@@ -8,7 +8,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Two-Projector Stitching · OverLap docs · PBL4 G2-1</title>
+<title>Two-Projector Alpha Blending · OverLap docs · PBL4 G2-1</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
@@ -43,7 +43,7 @@
   <td id="projectalign">
    <div id="projectname"><a href="index.html" class="ol-wm">Over<em>Lap</em></a><span id="projectnumber">0.1.0</span>
    </div>
-   <div id="projectbrief">Two-projector stitching and edge blending · PBL4 G2-1</div>
+   <div id="projectbrief">Two-projector alpha blending · PBL4 G2-1</div>
   </td>
  </tr>
  </tbody>
@@ -125,25 +125,25 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">Two-Projector Stitching </div></div>
+  <div class="headertitle"><div class="title">Two-Projector Alpha Blending </div></div>
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="mainpage"></a></p>
-<p>OverLap shows one picture or video across two projectors. It fades the overlap so the join cannot be seen, and it corrects each projector's perspective (keystone). Videos play on two Macs, one per projector, kept on the same frame over the network.</p>
-<p>This documentation is made by Doxygen from the comments in the code and from the pages in <span class="tt">docs/doxygen/pages</span>. PBL4 Group G2-1, 2026.</p>
+<p>OverLap shows one picture across two projectors. The strip where the two pictures overlap is lit twice, so it is brighter than the rest. The program builds a mask for each projector that fades its picture out across the strip, so the light of both adds up to normal brightness. One laptop drives each projector; the laptops are not connected.</p>
+<p>This documentation is made by Doxygen from the comments in the code (<span class="tt">image_blending_pbl4</span>) and from the pages in <span class="tt">documentation/doxygen/pages</span>. PBL4 Group G2-1, 2026.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Page  </th><th class="markdownTableHeadNone">What it covers  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><a class="el" href="setup.html" title="Setup guide">Setup guide</a>  </td><td class="markdownTableBodyNone">Install on each Mac, try it without projectors, set up the room  </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="setup.html" title="Setup guide">Setup guide</a>  </td><td class="markdownTableBodyNone">Install on each laptop, try it without projectors, set up the room  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><a class="el" href="running.html" title="Running">Running</a>  </td><td class="markdownTableBodyNone">Commands for pictures and videos, two-Mac sync, keys while running  </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="running.html" title="Running">Running</a>  </td><td class="markdownTableBodyNone">The commands <span class="tt">prepare</span>, <span class="tt">pattern</span>, <span class="tt">tune</span> and <span class="tt">show</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><a class="el" href="settings_ref.html" title="Settings reference">Settings reference</a>  </td><td class="markdownTableBodyNone">Every field of <span class="tt">settings.json</span> and <span class="tt">settings.video.json</span>  </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="settings_ref.html" title="Settings reference">Settings reference</a>  </td><td class="markdownTableBodyNone">Every field of <span class="tt">config.json</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><a class="el" href="design.html" title="Design">Design</a>  </td><td class="markdownTableBodyNone">Modules, the UML diagrams, the overlap and blend formulas  </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="design.html" title="Design">Design</a>  </td><td class="markdownTableBodyNone">The UML diagrams, the geometry and the mask formulas  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><a class="el" href="testing.html" title="Testing">Testing</a>  </td><td class="markdownTableBodyNone">Automated tests and what has been tried on real hardware  </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="testing.html" title="Testing">Testing</a>  </td><td class="markdownTableBodyNone">What has been checked and what is still open  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><a class="el" href="writing_docs.html" title="Writing the docs">Writing the docs</a>  </td><td class="markdownTableBodyNone">How to comment code and rebuild these pages  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -151,52 +151,47 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
 </table>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
 How it works</h1>
-<p>One picture goes through five steps for each projector:</p>
+<p><span class="tt">prepare</span> takes one picture through five steps; <span class="tt">show</span> then puts one side on its projector:</p>
 <table class="ol-steps">
 <tr>
-<td><b class="n">1</b><code>ImageSource</code>Read the picture or the current video frame.</td><td><b class="n">2</b><code>Geometry</code>Work out the overlap and scale the picture to the combined canvas.</td><td><b class="n">3</b><code>BlendMask</code>Fade this projector's half inside the overlap.</td><td><b class="n">4</b><code>Keystone</code>Pre-warp the half so it lands as a rectangle on the wall.</td><td><b class="n">5</b><code>ProjectorWindow</code>Show the result full-screen on the projector.</td></tr>
+<td><b class="n">1</b><code>Configurator</code>Read config.json and build the two projectors.</td><td><b class="n">2</b><code>MaskGenerator</code>Build a fade mask for each projector.</td><td><b class="n">3</b><code>ImageSplitter</code>Cut the source picture into a left and a right part.</td><td><b class="n">4</b><code>apply_mask()</code>Multiply each part by its mask and save it.</td><td><b class="n">5</b><code>ImageOutput</code>Show one side full-screen on the projector.</td></tr>
 </table>
-<p><a class="el" href="classstitcher_1_1pipeline_1_1_pipeline.html" title="fit to canvas + crop + keystone (one warp) -&gt; blend, for one side.">stitcher::pipeline::Pipeline</a> ties the steps together. Scaling, cutting and keystone are combined into one matrix, so a 1080p video frame takes about 2 ms (6 ms with keystone) on an M-series Mac.</p>
-<div class="ol-eq"> overlap [px] = (w − d) / w · resX &#160;<span>w: width of one picture, d: left edge to left edge</span><br  />
- canvas width [px] = 2 · resX − overlap<br  />
- pixel weight = r(t)<sup>1/γ</sup>, &#160;r(t) + r(1 − t) = 1 &#160;<span>light of both projectors adds up to 1</span> </div><p>The full explanation, with the class and sequence diagrams, is on the <a class="el" href="design.html" title="Design">Design</a> page.</p>
+<p><a class="el" href="classpbl4__g2_1_1blending__app_1_1_blending_app.html" title="The application: one method per command.">pbl4_g2::blending_app::BlendingApp</a> runs these steps, one method per command.</p>
+<div class="ol-eq"> light_left + light_right = 1 &#160;<span>everywhere in the overlap</span><br  />
+ mask = light<sup>1/γ</sup> &#160;<span>γ: projector gamma, from config.json</span> </div><p>The full explanation, with the diagrams, is on the <a class="el" href="design.html" title="Design">Design</a> page.</p>
 <div class="image">
 <img src="Class_Overview.png" alt="" width="100%"/>
 <div class="caption">
-Class overview: the main objects and how they are connected</div></div>
+Class overview: the main classes and how they are connected</div></div>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
 Code map</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Module  </th><th class="markdownTableHeadNone">Role  </th></tr>
+<th class="markdownTableHeadNone">File  </th><th class="markdownTableHeadNone">Role  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><a class="el" href="settings_8py.html" title="Loads and checks the JSON settings file.">stitcher/settings.py</a>  </td><td class="markdownTableBodyNone">Load and check the JSON settings  </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="main_8py.html" title="Entry point of the two-projector blending program.">main.py</a>  </td><td class="markdownTableBodyNone">Entry point: build_parser() and <a class="el" href="namespacemain.html" title="Entry point of the two-projector blending program.">main()</a>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><a class="el" href="geometry_8py.html" title="Overlap size and the part of the picture each projector shows.">stitcher/geometry.py</a>  </td><td class="markdownTableBodyNone">Overlap, canvas, regions, source → frame matrix  </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="blending__app_8py.html" title="The application: one method per command.">pbl4_g2/blending_app.py</a>  </td><td class="markdownTableBodyNone">BlendingApp: one method per command; save_mask()  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><a class="el" href="blend__mask_8py.html" title="Brightness fade across the overlap so the seam is invisible.">stitcher/blend_mask.py</a>  </td><td class="markdownTableBodyNone">Gamma-aware fade across the overlap  </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="configurator_8py.html" title="Reads and writes config.json and builds the Projector objects.">pbl4_g2/configurator.py</a>  </td><td class="markdownTableBodyNone">Read and write <span class="tt">config.json</span>, build the Projector objects  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><a class="el" href="keystone_8py.html" title="Pre-warps a frame so a tilted projector still draws a rectangle on the wall.">stitcher/keystone.py</a>, <a class="el" href="keystone__editor_8py.html" title="Corner editing logic for tools/adjust_keystone.py (kept apart so it can be tested).">stitcher/keystone_editor.py</a>  </td><td class="markdownTableBodyNone">Perspective correction and its corner editor  </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="projector_8py.html" title="Pinhole model of a projector and ray-plane geometry.">pbl4_g2/projector.py</a>  </td><td class="markdownTableBodyNone">Pinhole model of one projector; intersect_ray_plane()  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><a class="el" href="pipeline_8py.html" title="Turns one source picture (or video frame) into the frame each projector must show.">stitcher/pipeline.py</a>  </td><td class="markdownTableBodyNone">Rendering, test patterns, wall simulation, settings fingerprint  </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="mask__generator_8py.html" title="Blending masks for two overlapping projectors.">pbl4_g2/mask_generator.py</a>  </td><td class="markdownTableBodyNone">Blending masks: step, smooth, from a measured overlap  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><a class="el" href="video__source_8py.html" title="Reads a video file frame by frame, jumping to any frame number on request.">stitcher/video_source.py</a>  </td><td class="markdownTableBodyNone">Frame-accurate video reading  </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="image__splitter_8py.html" title="Cuts the source picture for each projector and applies the blending masks.">pbl4_g2/image_splitter.py</a>  </td><td class="markdownTableBodyNone">Cut the picture for each projector; apply_mask()  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><a class="el" href="clock_8py.html" title="Playback position from a clock, and parsing of a shared start time.">stitcher/clock.py</a>  </td><td class="markdownTableBodyNone">Playback clock and shared start time  </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="screen__simulator_8py.html" title="Simulates the screen with both projectors on, for the before/after preview.">pbl4_g2/screen_simulator.py</a>  </td><td class="markdownTableBodyNone">Before/after preview of the screen  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><a class="el" href="sync_8py.html" title="Keeps two Macs on the same video frame over the local network (UDP).">stitcher/sync.py</a>  </td><td class="markdownTableBodyNone">UDP leader/follower between the two Macs  </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="projector__output_8py.html" title="Parent class of the full-screen windows that show pictures on a projector.">pbl4_g2/projector_output.py</a>  </td><td class="markdownTableBodyNone">Abstract full-screen window on one projector  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><a class="el" href="player_8py.html" title="Plays a video on one or more outputs, started by a key, a shared time or the leader.">stitcher/player.py</a>  </td><td class="markdownTableBodyNone">Video loop  </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="image__output_8py.html" title="Full-screen window that shows one still picture.">pbl4_g2/image_output.py</a>  </td><td class="markdownTableBodyNone">Shows the final picture  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><a class="el" href="controls_8py.html" title="Keys that change the blend while the program runs (on both pictures and video).">stitcher/controls.py</a>  </td><td class="markdownTableBodyNone">Live keys  </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="pattern__output_8py.html" title="Full-screen window that shows the ruler for measuring the overlap.">pbl4_g2/pattern_output.py</a>  </td><td class="markdownTableBodyNone">Shows the ruler for measuring the overlap  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><a class="el" href="screens_8py.html" title="Finds the connected screens so each projector window opens on the right one.">stitcher/screens.py</a>, <a class="el" href="display_8py.html" title="Full-screen window on a chosen screen, cheap enough to update every video frame.">stitcher/display.py</a>  </td><td class="markdownTableBodyNone">Find the projector screen, full-screen windows  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><a class="el" href="main_8py.html" title="Command line entry point: pictures and videos, one or two Macs.">main.py</a>  </td><td class="markdownTableBodyNone">Command line entry point  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">tools/  </td><td class="markdownTableBodyNone">Test pattern, keystone adjuster, test video, export side videos  </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="tuner__output_8py.html" title="Full-screen window for changing the overlap and gamma with keys.">pbl4_g2/tuner_output.py</a>  </td><td class="markdownTableBodyNone">Changes overlap and gamma with keys  </td></tr>
 </table>
-<p>The <b>Classes</b> and <b>Files</b> tabs list every class and file. Open items written with <span class="tt">@todo</span> in the code are collected on the <a class="el" href="todo.html" title="Todo List">To-do list</a>. </p>
+<p>The <b>Classes</b> and <b>Files</b> tabs list every class and file. </p>
 </div></div><!-- PageDoc -->
 <a href="doxygen_crawl.html"></a>
 </div><!-- contents -->

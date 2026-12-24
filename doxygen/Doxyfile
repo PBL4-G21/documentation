@@ -1,21 +1,25 @@
 # OverLap documentation (PBL4 G2-1), shared Doxyfile.
-# Run from the repository root (the folder with main.py):
-#     doxygen docs/doxygen/Doxyfile
-# Output: docs/html/index.html (ignored by git). Warnings: docs/doxygen-warnings.log.
+# Clone the three repositories next to each other, with these folder names:
+#     documentation/         this repository: Doxyfile, pages, theme, html output
+#     image_blending_pbl4/   the Python code (main.py and pbl4_g2/)
+#     uml_diagrams/          the UML pictures shown on the Design page
+# Run from the documentation folder; all paths below are relative to it:
+#     doxygen doxygen/Doxyfile
+# Output: html/index.html. Warnings: doxygen-warnings.log (should be empty).
 # Only settings that differ from Doxygen 1.18's defaults are listed here;
-# `doxygen -x docs/doxygen/Doxyfile` prints them, `doxygen -g` shows every setting.
+# `doxygen -x doxygen/Doxyfile` prints them, `doxygen -g` shows every setting.
 
 #---------------------------------------------------------------------------
 # Project
 #---------------------------------------------------------------------------
 PROJECT_NAME           = "OverLap"
 PROJECT_NUMBER         = "0.1.0"
-PROJECT_BRIEF          = "Two-projector stitching and edge blending · PBL4 G2-1"
-PROJECT_ICON           = docs/doxygen/theme/favicon.svg
-OUTPUT_DIRECTORY       = docs
+PROJECT_BRIEF          = "Two-projector alpha blending · PBL4 G2-1"
+PROJECT_ICON           = doxygen/theme/favicon.svg
+OUTPUT_DIRECTORY       = .
 CREATE_SUBDIRS         = NO
 FULL_PATH_NAMES        = YES
-STRIP_FROM_PATH        = .
+STRIP_FROM_PATH        = ../image_blending_pbl4 .
 
 #---------------------------------------------------------------------------
 # Python
@@ -33,7 +37,8 @@ AUTOLINK_SUPPORT       = YES
 #---------------------------------------------------------------------------
 # EXTRACT_ALL = NO makes Doxygen warn about anything without a comment (DOC-3 checklist).
 EXTRACT_ALL            = NO
-EXTRACT_PRIVATE        = NO
+# The private members (__name) carry comments too: mask types A and B, focal length, pixel pitch.
+EXTRACT_PRIVATE        = YES
 EXTRACT_STATIC         = YES
 HIDE_UNDOC_MEMBERS     = NO
 SORT_MEMBER_DOCS       = NO
@@ -42,29 +47,28 @@ GENERATE_TESTLIST      = YES
 GENERATE_BUGLIST       = YES
 GENERATE_DEPRECATEDLIST= YES
 SHOW_USED_FILES        = YES
-LAYOUT_FILE            = docs/doxygen/theme/DoxygenLayout.xml
+LAYOUT_FILE            = doxygen/theme/DoxygenLayout.xml
 
 #---------------------------------------------------------------------------
 # Input
 #---------------------------------------------------------------------------
-INPUT                  = docs/doxygen/pages \
-                         main.py \
-                         stitcher \
-                         tools
-FILE_PATTERNS          = *.py *.md
+INPUT                  = doxygen/pages \
+                         ../image_blending_pbl4/main.py \
+                         ../image_blending_pbl4/pbl4_g2
+FILE_PATTERNS          = *.py *.md *.dox
 RECURSIVE              = YES
-# references/ is the previous teams' code: never part of our docs.
-EXCLUDE                = .venv references out tests tools/__init__.py \
-                         docs/doxygen/pages/examples
-EXCLUDE_PATTERNS       = */__pycache__/* */.pytest_cache/*
-IMAGE_PATH             = docs/uml assets
-EXAMPLE_PATH           = docs/doxygen/pages/examples
-USE_MDFILE_AS_MAINPAGE = docs/doxygen/pages/mainpage.md
+EXCLUDE                = doxygen/pages/examples
+EXCLUDE_PATTERNS       = */__pycache__/*
+IMAGE_PATH             = ../uml_diagrams
+EXAMPLE_PATH           = doxygen/pages/examples
+USE_MDFILE_AS_MAINPAGE = doxygen/pages/mainpage.md
 SOURCE_BROWSER         = YES
 INLINE_SOURCES         = NO
 STRIP_CODE_COMMENTS    = NO
-REFERENCED_BY_RELATION = YES
-REFERENCES_RELATION    = YES
+# Off: for Python, Doxygen matches attributes by name only, so it listed wrong references
+# (e.g. Projector.pixel_rays() "references" PatternOutput.height).
+REFERENCED_BY_RELATION = NO
+REFERENCES_RELATION    = NO
 
 #---------------------------------------------------------------------------
 # Warnings
@@ -73,19 +77,19 @@ QUIET                  = YES
 WARNINGS               = YES
 WARN_IF_UNDOCUMENTED   = YES
 WARN_IF_DOC_ERROR      = YES
-WARN_NO_PARAMDOC       = NO
-WARN_LOGFILE           = docs/doxygen-warnings.log
+WARN_NO_PARAMDOC       = YES
+WARN_LOGFILE           = doxygen-warnings.log
 
 #---------------------------------------------------------------------------
 # HTML in the OverLap look
 #---------------------------------------------------------------------------
 GENERATE_HTML          = YES
 HTML_OUTPUT            = html
-HTML_HEADER            = docs/doxygen/theme/header.html
-HTML_FOOTER            = docs/doxygen/theme/footer.html
-HTML_EXTRA_STYLESHEET  = docs/doxygen/theme/overlap.css
-HTML_EXTRA_FILES       = docs/doxygen/theme/overlap-mark.svg \
-                         docs/doxygen/theme/overlap-mark-on-light.svg
+HTML_HEADER            = doxygen/theme/header.html
+HTML_FOOTER            = doxygen/theme/footer.html
+HTML_EXTRA_STYLESHEET  = doxygen/theme/overlap.css
+HTML_EXTRA_FILES       = doxygen/theme/overlap-mark.svg \
+                         doxygen/theme/overlap-mark-on-light.svg
 # TOGGLE: follows the computer's light/dark setting and adds a switch, like the guide page.
 HTML_COLORSTYLE        = TOGGLE
 HTML_COLORSTYLE_HUE    = 224
@@ -114,7 +118,7 @@ GENERATE_XML           = NO
 #---------------------------------------------------------------------------
 # Diagrams
 #---------------------------------------------------------------------------
-# Graphviz is not installed on our Macs; the UML pictures in docs/uml are used instead.
+# Graphviz is not installed on our Macs; the UML pictures in ../uml_diagrams are used instead.
 # With Graphviz (brew install graphviz) set HAVE_DOT = YES for call and class graphs.
 HAVE_DOT               = NO
 CLASS_GRAPH            = YES

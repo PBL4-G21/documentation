@@ -1,6 +1,5 @@
 var files_dup =
 [
-    [ "stitcher", "dir_55e2fc2461c93c2e1e3782e6612588c6.html", "dir_55e2fc2461c93c2e1e3782e6612588c6" ],
-    [ "tools", "dir_4eeb864c4eec08c7d6b9d3b0352cfdde.html", "dir_4eeb864c4eec08c7d6b9d3b0352cfdde" ],
+    [ "pbl4_g2", "dir_afeef274edb8af870942651cf075759d.html", "dir_afeef274edb8af870942651cf075759d" ],
     [ "main.py", "main_8py.html", "main_8py" ]
 ];

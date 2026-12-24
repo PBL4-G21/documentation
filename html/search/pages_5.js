@@ -1,6 +1,9 @@
 var searchData=
 [
-  ['blend_0',['Blend',['../design.html#autotoc_md5',1,'']]],
-  ['build_20the_20html_1',['Build the HTML',['../writing_docs.html#autotoc_md33',1,'']]],
-  ['by_20hand_2',['Tried by hand',['../testing.html#autotoc_md31',1,'']]]
+  ['cases_0',['Use cases',['../design.html#autotoc_md0',1,'']]],
+  ['checks_1',['Checks',['../testing.html#autotoc_md26',1,'']]],
+  ['classes_2',['Classes',['../design.html#autotoc_md1',1,'']]],
+  ['code_20map_3',['Code map',['../index.html#autotoc_md9',1,'']]],
+  ['command_20line_20options_4',['Command line options',['../running.html#autotoc_md13',1,'']]],
+  ['comment_20style_20python_5',['Comment style (Python)',['../writing_docs.html#autotoc_md30',1,'']]]
 ];

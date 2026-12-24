@@ -43,7 +43,7 @@
   <td id="projectalign">
    <div id="projectname"><a href="index.html" class="ol-wm">Over<em>Lap</em></a><span id="projectnumber">0.1.0</span>
    </div>
-   <div id="projectbrief">Two-projector stitching and edge blending · PBL4 G2-1</div>
+   <div id="projectbrief">Two-projector alpha blending · PBL4 G2-1</div>
   </td>
  </tr>
  </tbody>
@@ -128,36 +128,43 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('writing_docs.h
   <div class="headertitle"><div class="title">Writing the docs </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="md_docs_2doxygen_2pages_2writing-docs"></a></p>
-<p>These pages and the class reference are built by Doxygen from two sources: the <span class="tt">"""!</span> comments in the code, and the Markdown pages in <span class="tt">docs/doxygen/pages</span>.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md33"></a>
+<div class="textblock"><p><a class="anchor" id="md_doxygen_2pages_2writing-docs"></a></p>
+<p>These pages and the class reference are built by Doxygen from two sources: the <span class="tt">"""!</span> comments in the code, and the Markdown pages in <span class="tt">documentation/doxygen/pages</span>.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md28"></a>
 Build the HTML</h1>
-<p>Install Doxygen 1.18 or newer (<span class="tt">brew install doxygen</span>, or the Doxygen app from doxygen.nl). From the repository folder, the one with <a class="el" href="main_8py.html" title="Command line entry point: pictures and videos, one or two Macs.">main.py</a>:</p>
-<div class="fragment"><div class="line">doxygen docs/doxygen/Doxyfile</div>
-<div class="line">open docs/html/index.html</div>
-</div><!-- fragment --><p>On a Mac with only the Doxygen app, run <span class="tt">/Applications/Doxygen.app/Contents/Resources/doxygen docs/doxygen/Doxyfile</span>.</p>
-<p>Warnings go to <span class="tt">docs/doxygen-warnings.log</span>. The file should be empty before a release: each line names a file, a line number and what is missing. <span class="tt">docs/html</span> is not committed; build it again after pulling.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md34"></a>
+<p>Install Doxygen 1.18 or newer (<span class="tt">brew install doxygen</span>, or the Doxygen app from doxygen.nl). Clone the three repositories next to each other and keep these folder names:</p>
+<div class="fragment"><div class="line">documentation/          Doxyfile, pages, theme, html output</div>
+<div class="line">image_blending_pbl4/    the code: main.py and pbl4_g2/</div>
+<div class="line">uml_diagrams/           the UML pictures</div>
+</div><!-- fragment --><p>Pull all three, then run from the <span class="tt">documentation</span> folder:</p>
+<div class="fragment"><div class="line">rm -rf html</div>
+<div class="line">doxygen doxygen/Doxyfile</div>
+<div class="line">open html/index.html</div>
+</div><!-- fragment --><p><span class="tt">rm -rf html</span> removes pages of files that no longer exist; Doxygen does not delete them itself. On a Mac with only the Doxygen app, use <span class="tt">/Applications/Doxygen.app/Contents/Resources/doxygen doxygen/Doxyfile</span>.</p>
+<p>Warnings go to <span class="tt">doxygen-warnings.log</span>. The file should be empty: each line names a file, a line number and what is missing. <span class="tt">html</span> is committed, so build it again and commit it when the code comments, pages or diagrams change.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md29"></a>
 Files</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">File  </th><th class="markdownTableHeadNone">What it is  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">docs/doxygen/Doxyfile</span>  </td><td class="markdownTableBodyNone">The shared settings. Lists only what differs from the defaults  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">doxygen/Doxyfile</span>  </td><td class="markdownTableBodyNone">The shared settings. Lists only what differs from the defaults  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">docs/doxygen/theme/header.html</span>, <span class="tt">footer.html</span>  </td><td class="markdownTableBodyNone">Page frame with the OverLap mark and wordmark  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">doxygen/theme/header.html</span>, <span class="tt">footer.html</span>  </td><td class="markdownTableBodyNone">Page frame with the OverLap mark and wordmark  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">docs/doxygen/theme/overlap.css</span>  </td><td class="markdownTableBodyNone">Colors, fonts and boxes, light and dark  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">doxygen/theme/overlap.css</span>  </td><td class="markdownTableBodyNone">Colors, fonts and boxes, light and dark  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">docs/doxygen/theme/DoxygenLayout.xml</span>  </td><td class="markdownTableBodyNone">Order of the top tabs  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">doxygen/theme/DoxygenLayout.xml</span>  </td><td class="markdownTableBodyNone">Order of the top tabs  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">docs/doxygen/theme/*.svg</span>  </td><td class="markdownTableBodyNone">The mark for light and dark pages, and the tab icon  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">doxygen/theme/*.svg</span>  </td><td class="markdownTableBodyNone">The mark for light and dark pages, and the tab icon  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">docs/doxygen/pages/*.md</span>  </td><td class="markdownTableBodyNone">The pages: overview, setup, running, settings, design, testing, this page, team  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">doxygen/pages/*.md</span>  </td><td class="markdownTableBodyNone">The pages: overview, setup, running, settings, design, testing, this page, team  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">docs/uml/*.png</span>  </td><td class="markdownTableBodyNone">UML pictures used on the Design page  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">doxygen/pages/modules.dox</span>  </td><td class="markdownTableBodyNone">One line per Python module. Add a block for each new module, or links to it break  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">../uml_diagrams/*.png</span>  </td><td class="markdownTableBodyNone">UML pictures used on the Design page  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md35"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md30"></a>
 Comment style (Python)</h1>
 <p>Every file, class, method, function and module-level constant gets a Doxygen comment.</p>
 <table class="markdownTable">
@@ -176,37 +183,58 @@ Comment style (Python)</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Errors  </td><td class="markdownTableBodyNone"><span class="tt">@exception ValueError When it is raised.</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Open work  </td><td class="markdownTableBodyNone"><span class="tt">@todo JIRA-KEY: what is missing.</span> These appear on the <a class="el" href="todo.html" title="Todo List">To-do list</a>  </td></tr>
+<td class="markdownTableBodyNone">Open work  </td><td class="markdownTableBodyNone"><span class="tt">@todo JIRA-KEY: what is missing.</span> These appear on a "To-do list" page, made when there is at least one  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Warnings to callers  </td><td class="markdownTableBodyNone"><span class="tt">@attention</span>  </td></tr>
 </table>
 <p>Rules:</p>
 <ul>
 <li><span class="tt">@brief</span> is one sentence that says what the thing does or is, not how.</li>
-<li>Write units: px for the projector, cm for the wall, s for time.</li>
+<li>Write units: px for the projector, m for the room, ms for time.</li>
 <li>Write plain English sentences. Name the Jira key in a <span class="tt">@todo</span>.</li>
 <li>Do not repeat the code. Explain <em>why</em> when it is not obvious.</li>
 <li>Keep the <span class="tt">!</span> after <span class="tt">"""</span>: without it Doxygen treats the text as plain and ignores the <span class="tt">@</span> commands.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md36"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md31"></a>
+Files generated with M+</h2>
+<p>The files in <span class="tt">pbl4_g2/</span> were generated with M+. It keeps only the text between <span class="tt"># ˅</span> and <span class="tt"># ˄</span> when it generates again, so <b>every comment must be inside such a region</b>:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Comment  </th><th class="markdownTableHeadNone">Where  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">File  </td><td class="markdownTableBodyNone">First region, above the imports  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Class  </td><td class="markdownTableBodyNone">Region directly under <span class="tt">class ...:</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Method  </td><td class="markdownTableBodyNone">First lines of the method's region  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Constructor  </td><td class="markdownTableBodyNone"><span class="tt">## @fn __init__(self, ...)</span> block at the start of its region. M+ writes the start values above the region, so a docstring there is not recognised  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Attribute  </td><td class="markdownTableBodyNone"><span class="tt">## @var name</span> above the assignment inside the constructor's region  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Class constant  </td><td class="markdownTableBodyNone"><span class="tt">## @var NAME</span> in the region under <span class="tt">class ...:</span>  </td></tr>
+</table>
+<p>The <span class="tt">@fn</span> line must repeat the exact parameter list. Update it when the constructor changes. Leave an empty line between a <span class="tt">##</span> block and the closing <span class="tt"># ˄</span>, otherwise the marker becomes part of the text.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md32"></a>
 Template</h2>
-<p>Copy this into a new module and replace the text:</p>
-<div class="fragment"><div class="line"><span class="stringliteral">&quot;&quot;&quot;!</span></div>
-<div class="line"><span class="stringliteral">@file comment_template.py</span></div>
+<p>A new class in the M+ layout:</p>
+<div class="fragment"><div class="line"><span class="comment">#!/usr/bin/env python</span></div>
+<div class="line"><span class="comment"># -*- coding: utf-8 -*-</span></div>
+<div class="line"><span class="comment"># ˅</span></div>
+<div class="line"><span class="stringliteral">&quot;&quot;&quot;!</span></div>
+<div class="line"><span class="stringliteral">@file example_class.py</span></div>
 <div class="line"><span class="stringliteral">@brief One line: what this module is for.</span></div>
 <div class="line"><span class="stringliteral"></span> </div>
 <div class="line"><span class="stringliteral">A few lines on how it works or why it is done this way. Plain sentences.</span></div>
-<div class="line"><span class="stringliteral">Formulas and small ASCII drawings are fine; they are shown as written.</span></div>
 <div class="line"><span class="stringliteral"></span> </div>
 <div class="line"><span class="stringliteral">@todo JIRA-KEY: what is still missing (shows up on the To-do list page).</span></div>
 <div class="line"><span class="stringliteral">&quot;&quot;&quot;</span></div>
 <div class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</div>
-<div class="line"> </div>
-<div class="line"><span class="comment">## What this constant means, with its unit [px].</span></div>
-<div class="line">DEFAULT_WIDTH = 1280</div>
+<div class="line"><span class="comment"># ˄</span></div>
 <div class="line"> </div>
 <div class="line"> </div>
-<div class="line"><span class="keyword">class </span>ExampleClass:</div>
+<div class="line"><span class="keyword">class </span>ExampleClass(object):</div>
+<div class="line">    <span class="comment"># ˅</span></div>
 <div class="line">    <span class="stringliteral">&quot;&quot;&quot;!</span></div>
 <div class="line"><span class="stringliteral">    @brief One line: what one object of this class is.</span></div>
 <div class="line"><span class="stringliteral"></span> </div>
@@ -215,46 +243,63 @@ Template</h2>
 <div class="line"><span class="stringliteral">    @attention Anything a caller must not get wrong.</span></div>
 <div class="line"><span class="stringliteral">    &quot;&quot;&quot;</span></div>
 <div class="line"> </div>
-<div class="line">    <span class="keyword">def </span>__init__(self, width, gamma=2.2):</div>
-<div class="line">        <span class="stringliteral">&quot;&quot;&quot;!</span></div>
-<div class="line"><span class="stringliteral">        @brief Build the object.</span></div>
-<div class="line"><span class="stringliteral"></span> </div>
-<div class="line"><span class="stringliteral">        @param[in] width Width of one projector frame [px].</span></div>
-<div class="line"><span class="stringliteral">        @param[in] gamma Projector display gamma (about 2.2).</span></div>
-<div class="line"><span class="stringliteral">        @exception ValueError If width is not positive.</span></div>
-<div class="line"><span class="stringliteral">        &quot;&quot;&quot;</span></div>
+<div class="line">    <span class="comment">## @var DEFAULT_WIDTH</span></div>
+<div class="line"><span class="comment">    #  What this constant means, with its unit [px].</span></div>
+<div class="line"> </div>
+<div class="line">    <span class="comment"># ˄</span></div>
+<div class="line"> </div>
+<div class="line">    DEFAULT_WIDTH = 1280</div>
+<div class="line"> </div>
+<div class="line">    <span class="keyword">def </span>__init__(self, width, gamma):</div>
+<div class="line"> </div>
+<div class="line">        self.width = 0</div>
+<div class="line"> </div>
+<div class="line">        self.gamma = 1.0</div>
+<div class="line"> </div>
+<div class="line">        <span class="comment"># ˅</span></div>
+<div class="line">        <span class="comment">## @fn __init__(self, width, gamma)</span></div>
+<div class="line"><span class="comment">        #  @brief Build the object.</span></div>
+<div class="line"><span class="comment">        #</span></div>
+<div class="line"><span class="comment">        #  @param[in] width Width of the projector image [px].</span></div>
+<div class="line"><span class="comment">        #  @param[in] gamma Projector display gamma.</span></div>
+<div class="line"><span class="comment">        #  @exception ValueError If width is not positive.</span></div>
+<div class="line"> </div>
 <div class="line">        <span class="keywordflow">if</span> width &lt;= 0:</div>
 <div class="line">            <span class="keywordflow">raise</span> ValueError(<span class="stringliteral">&quot;width must be &gt; 0&quot;</span>)</div>
-<div class="line">        <span class="comment">## Width of one projector frame [px].</span></div>
-<div class="line">        self.width = width</div>
-<div class="line">        <span class="comment">## Projector display gamma.</span></div>
-<div class="line">        self.gamma = gamma</div>
+<div class="line">        <span class="comment">## @var width</span></div>
+<div class="line"><span class="comment">        #  Width of the projector image [px].</span></div>
+<div class="line">        self.width = int(width)</div>
+<div class="line">        <span class="comment">## @var gamma</span></div>
+<div class="line"><span class="comment">        #  Projector display gamma.</span></div>
+<div class="line">        self.gamma = float(gamma)</div>
+<div class="line">        <span class="comment"># ˄</span></div>
 <div class="line"> </div>
-<div class="line">    <span class="keyword">def </span>apply(self, frame):</div>
+<div class="line">    <span class="keyword">def </span>apply(self, image):</div>
+<div class="line">        <span class="comment"># ˅</span></div>
 <div class="line">        <span class="stringliteral">&quot;&quot;&quot;!</span></div>
 <div class="line"><span class="stringliteral">        @brief One line: what the method does.</span></div>
 <div class="line"><span class="stringliteral"></span> </div>
-<div class="line"><span class="stringliteral">        @param[in] frame Picture (H x W x 3, uint8).</span></div>
+<div class="line"><span class="stringliteral">        @param[in] image Picture (H x W x 3, uint8).</span></div>
 <div class="line"><span class="stringliteral">        @return New uint8 picture; the input is not changed.</span></div>
-<div class="line"><span class="stringliteral">        @see stitcher::blend_mask::BlendMask::apply for a real example.</span></div>
 <div class="line"><span class="stringliteral">        &quot;&quot;&quot;</span></div>
-<div class="line">        <span class="keywordflow">return</span> np.clip(frame.astype(np.float32), 0, 255).astype(np.uint8)</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md37"></a>
+<div class="line">        <span class="keywordflow">return</span> np.clip(image.astype(np.float32), 0, 255).astype(np.uint8)</div>
+<div class="line">        <span class="comment"># ˄</span></div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md33"></a>
 Real example</h2>
-<p><a class="el" href="classstitcher_1_1blend__mask_1_1_blend_mask.html" title="Builds the per-column weights for one projector and applies them.">stitcher::blend_mask::BlendMask</a> is a complete example: the file comment explains the formula, the constant <span class="tt">CURVES</span> has a <span class="tt">##</span> comment, and every method has <span class="tt">@brief</span>, <span class="tt">@param[in]</span> and <span class="tt">@return</span>. Open it from the <b>Classes</b> tab and compare with its <a href="blend__mask_8py_source.html">source</a>.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md38"></a>
+<p><a class="el" href="classpbl4__g2_1_1mask__generator_1_1_mask_generator.html" title="Builds the blending mask of each projector.">pbl4_g2::mask_generator::MaskGenerator</a> is a complete example: the file comment explains the idea, the constants and attributes have a comment, and every method has <span class="tt">@brief</span>, <span class="tt">@param[in]</span> and <span class="tt">@return</span>. Open it from the <b>Classes</b> tab and compare with its <a href="mask__generator_8py_source.html">source</a>.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md34"></a>
 Adding a page</h1>
 <ol type="1">
-<li>Make a Markdown file in <span class="tt">docs/doxygen/pages</span>, for example <span class="tt">results.md</span>.</li>
+<li>Make a Markdown file in <span class="tt">doxygen/pages</span>, for example <span class="tt">results.md</span>.</li>
 <li>Start it with a title and a label: <div class="fragment"><div class="line">Results {#results}</div>
 <div class="line">=======</div>
 </div><!-- fragment --></li>
 <li>Link to it from other pages with <span class="tt">@ref results</span>.</li>
-<li>To put it in the top menu, add a line to <span class="tt">docs/doxygen/theme/DoxygenLayout.xml</span>: <div class="fragment"><div class="line">&lt;tab type=&quot;user&quot; url=&quot;@ref results&quot; title=&quot;Results&quot;/&gt;</div>
+<li>To put it in the top menu, add a line to <span class="tt">doxygen/theme/DoxygenLayout.xml</span>: <div class="fragment"><div class="line">&lt;tab type=&quot;user&quot; url=&quot;@ref results&quot; title=&quot;Results&quot;/&gt;</div>
 </div><!-- fragment --></li>
-<li>Pictures: put the file in <span class="tt">docs/uml</span> or <span class="tt">assets</span> and write <span class="tt">\image html file.png "Caption" width=80%</span>.</li>
+<li>Pictures: put the file in a folder listed in <span class="tt">IMAGE_PATH</span> in the Doxyfile and write <span class="tt">\image html file.png "Caption" width=80%</span>.</li>
 </ol>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md39"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md35"></a>
 Look</h1>
 <p>The theme follows the OverLap brand kit (<span class="tt">Brand/</span> in the shared folder): blue <span class="tt">#2457e6</span>, dark ground <span class="tt">#0f1115</span>, Space Grotesk for headings and Inter for text. The page follows the computer's light or dark setting; the switch in the top bar changes it. Keep titles plain. </p>
 </div></div><!-- contents -->

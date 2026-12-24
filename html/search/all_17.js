@@ -1,20 +1,13 @@
 var searchData=
 [
-  ['team_0',['Team',['../team.html',1,'']]],
-  ['template_1',['Template',['../writing_docs.html#autotoc_md36',1,'']]],
-  ['test_2',['Recording a room test',['../testing.html#autotoc_md32',1,'']]],
-  ['testing_3',['Testing',['../testing.html',1,'']]],
-  ['tests_4',['Automated tests',['../testing.html#autotoc_md30',1,'']]],
-  ['the_20docs_5',['Writing the docs',['../writing_docs.html',1,'']]],
-  ['the_20html_6',['Build the HTML',['../writing_docs.html#autotoc_md33',1,'']]],
-  ['the_20room_7',['3. Set up the room',['../setup.html#autotoc_md24',1,'']]],
-  ['timing_8',['Video timing',['../design.html#autotoc_md7',1,'']]],
-  ['to_5flist_9',['to_list',['../classstitcher_1_1keystone__editor_1_1_keystone_editor.html#a4358334da22164f92194e5ed55552a17',1,'stitcher::keystone_editor::KeystoneEditor']]],
-  ['todo_20list_10',['Todo List',['../todo.html',1,'']]],
-  ['toggle_5ffullscreen_11',['toggle_fullscreen',['../classstitcher_1_1display_1_1_projector_window.html#ab985a53f3c50d59f518851a931da80b0',1,'stitcher::display::ProjectorWindow']]],
-  ['tried_20by_20hand_12',['Tried by hand',['../testing.html#autotoc_md31',1,'']]],
-  ['try_20it_20without_20projectors_13',['2. Try it without projectors',['../setup.html#autotoc_md23',1,'']]],
-  ['two_20macs_14',['two Macs',['../setup.html#autotoc_md25',1,'4. Network for video on two Macs'],['../design.html#autotoc_md3',1,'Playing a video on two Macs'],['../running.html#autotoc_md11',1,'Video on two Macs']]],
-  ['two_20projector_20stitching_15',['Two-Projector Stitching',['../index.html',1,'']]],
-  ['two_20videos_20mode_16',['&quot;Two videos&quot; mode',['../running.html#autotoc_md13',1,'']]]
+  ['wait_5fkey_0',['wait_key',['../classpbl4__g2_1_1projector__output_1_1_projector_output.html#a9318c01b15019907a9b1daa51184bed4',1,'pbl4_g2::projector_output::ProjectorOutput']]],
+  ['what_20the_20measured_20values_20do_1',['What the measured values do',['../settings_ref.html#autotoc_md17',1,'']]],
+  ['what_20you_20need_2',['What you need',['../setup.html#autotoc_md18',1,'']]],
+  ['width_3',['width',['../classpbl4__g2_1_1pattern__output_1_1_pattern_output.html#aa0661d8c548e51aac1b8e35fa54c174d',1,'pbl4_g2::pattern_output.PatternOutput.width'],['../classpbl4__g2_1_1projector_1_1_projector.html#a08598ea8198b8b719987c88831daa66e',1,'pbl4_g2::projector.Projector.width']]],
+  ['window_20position_4',['Window position',['../running.html#offset_x',1,'']]],
+  ['window_5fname_5',['window_name',['../classpbl4__g2_1_1projector__output_1_1_projector_output.html#a86dc49374d1cf0002447db0814a0d474',1,'pbl4_g2::projector_output::ProjectorOutput']]],
+  ['with_20m_6',['Files generated with M+',['../writing_docs.html#autotoc_md31',1,'']]],
+  ['without_20projectors_7',['2. Try it without projectors',['../setup.html#autotoc_md20',1,'']]],
+  ['works_8',['How it works',['../index.html#autotoc_md8',1,'']]],
+  ['writing_20the_20docs_9',['Writing the docs',['../writing_docs.html',1,'']]]
 ];

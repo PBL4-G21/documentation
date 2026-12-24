@@ -43,7 +43,7 @@
   <td id="projectalign">
    <div id="projectname"><a href="index.html" class="ol-wm">Over<em>Lap</em></a><span id="projectnumber">0.1.0</span>
    </div>
-   <div id="projectbrief">Two-projector stitching and edge blending · PBL4 G2-1</div>
+   <div id="projectbrief">Two-projector alpha blending · PBL4 G2-1</div>
   </td>
  </tr>
  </tbody>
@@ -129,273 +129,35 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('main_8py.html'
 </div><!--header-->
 <div class="contents">
 
-<p>Command line entry point: pictures and videos, one or two Macs.  
+<p>Entry point of the two-projector blending program.  
 <a href="#details">More...</a></p>
 
 <p><a href="main_8py_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:main" id="r_main"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacemain.html">main</a></td></tr>
+<tr class="memdesc:namespacemain"><td class="mdescLeft">&#160;</td><td class="mdescRight">Entry point of the two-projector blending program. <br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a02b051bab6331a5dceb11d11233c42a1" id="r_a02b051bab6331a5dceb11d11233c42a1"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a02b051bab6331a5dceb11d11233c42a1">main.build_parser</a> ()</td></tr>
-<tr class="memdesc:a02b051bab6331a5dceb11d11233c42a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Command line options.  <br /></td></tr>
-<tr class="memitem:a32d7d7c3512d9c20200e05ea24ad082d" id="r_a32d7d7c3512d9c20200e05ea24ad082d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a32d7d7c3512d9c20200e05ea24ad082d">main.window_positions</a> (settings, sides, screen_index=None)</td></tr>
-<tr class="memdesc:a32d7d7c3512d9c20200e05ea24ad082d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where to open each side's window.  <br /></td></tr>
-<tr class="memitem:a6bad10ae3b3a5bfa2612cfdd6bf6a999" id="r_a6bad10ae3b3a5bfa2612cfdd6bf6a999"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6bad10ae3b3a5bfa2612cfdd6bf6a999">main.main</a> (argv=None)</td></tr>
-<tr class="memdesc:a6bad10ae3b3a5bfa2612cfdd6bf6a999"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse options, load settings, then show a picture or play a video.  <br /></td></tr>
-<tr class="memitem:ac2b4672ccda22f99c538b29872fa64eb" id="r_ac2b4672ccda22f99c538b29872fa64eb"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac2b4672ccda22f99c538b29872fa64eb">main.print_fingerprint</a> (pipeline, source_desc)</td></tr>
-<tr class="memdesc:ac2b4672ccda22f99c538b29872fa64eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Print the code that must be the same on both Macs.  <br /></td></tr>
-<tr class="memitem:a84fa6839220bc633536426936210f24e" id="r_a84fa6839220bc633536426936210f24e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a84fa6839220bc633536426936210f24e">main.run_image</a> (args, settings, pipeline, sides)</td></tr>
-<tr class="memdesc:a84fa6839220bc633536426936210f24e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Show (or save) a picture.  <br /></td></tr>
-<tr class="memitem:a03a69e268e40044e335956a2955e97a8" id="r_a03a69e268e40044e335956a2955e97a8"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a03a69e268e40044e335956a2955e97a8">main.run_video</a> (args, settings, pipeline, sides, start_epoch)</td></tr>
-<tr class="memdesc:a03a69e268e40044e335956a2955e97a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Play a video on this Mac's side(s), synced with the other Mac.  <br /></td></tr>
+<tr class="memitem:a02b051bab6331a5dceb11d11233c42a1" id="r_a02b051bab6331a5dceb11d11233c42a1"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="namespacemain.html#a02b051bab6331a5dceb11d11233c42a1">main.build_parser</a> ()</td></tr>
+<tr class="memdesc:a02b051bab6331a5dceb11d11233c42a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build the command-line parser.  <br /></td></tr>
+<tr class="memitem:a6bad10ae3b3a5bfa2612cfdd6bf6a999" id="r_a6bad10ae3b3a5bfa2612cfdd6bf6a999"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="namespacemain.html#a6bad10ae3b3a5bfa2612cfdd6bf6a999">main.main</a> (argv=None)</td></tr>
+<tr class="memdesc:a6bad10ae3b3a5bfa2612cfdd6bf6a999"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse the command line and run the command.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:a4e15fb63d6ccc8c921bf46ae6099b423" id="r_a4e15fb63d6ccc8c921bf46ae6099b423"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a4e15fb63d6ccc8c921bf46ae6099b423">main.EXIT_OK</a></td></tr>
-<tr class="memitem:ac472c24877b15da824e827c26c9a24c2" id="r_ac472c24877b15da824e827c26c9a24c2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac472c24877b15da824e827c26c9a24c2">main.EXIT_READ_ERROR</a></td></tr>
-<tr class="memitem:ae880a9a18da8f7a0362c02f1fb71407e" id="r_ae880a9a18da8f7a0362c02f1fb71407e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae880a9a18da8f7a0362c02f1fb71407e">main.EXIT_BAD_SETTINGS</a></td></tr>
+<tr class="memitem:a763c3e009f8a33ff1b54d27d458a2540" id="r_a763c3e009f8a33ff1b54d27d458a2540"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="namespacemain.html#a763c3e009f8a33ff1b54d27d458a2540">main.ORIGINAL</a> = &quot;images/original/panorama_lake.jpg&quot;</td></tr>
+<tr class="memdesc:a763c3e009f8a33ff1b54d27d458a2540"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default source picture.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Command line entry point: pictures and videos, one or two Macs. </p>
-<p>Pictures: python <a class="el" href="main_8py.html" title="Command line entry point: pictures and videos, one or two Macs.">main.py</a> settings.json &ndash;side left # this Mac drives the left projector python <a class="el" href="main_8py.html" title="Command line entry point: pictures and videos, one or two Macs.">main.py</a> settings.json &ndash;side both # one Mac, two projector screens python <a class="el" href="main_8py.html" title="Command line entry point: pictures and videos, one or two Macs.">main.py</a> settings.json &ndash;preview # simulated wall in a window python <a class="el" href="main_8py.html" title="Command line entry point: pictures and videos, one or two Macs.">main.py</a> settings.json &ndash;save out # write left.png, right.png, wall.png</p>
-<p>Video on two Macs (same settings file and video on both): Mac B: python <a class="el" href="main_8py.html" title="Command line entry point: pictures and videos, one or two Macs.">main.py</a> settings.video.json &ndash;side right &ndash;follower Mac A: python <a class="el" href="main_8py.html" title="Command line entry point: pictures and videos, one or two Macs.">main.py</a> settings.video.json &ndash;side left &ndash;leader &lt;IP of Mac B&gt; then press Space (or add &ndash;start-in 5) Without network: give both the same &ndash;start-at 14:30:00 (clocks must be correct).</p>
-<p>Pre-rendered "two videos" (<a class="el" href="export__side__videos_8py.html" title="Cut a video into the two projector videos, already blended (and keystoned).">tools/export_side_videos.py</a> made left.mp4 / right.mp4): python <a class="el" href="main_8py.html" title="Command line entry point: pictures and videos, one or two Macs.">main.py</a> settings.video.json &ndash;side left &ndash;prerendered out/left.mp4 &ndash;leader &lt;IP&gt;</p>
-<p>Exit codes: 0 ok, 1 file could not be read, 2 wrong settings or options. </p>
+<div class="textblock"><p>Entry point of the two-projector blending program. </p>
+<p>Commands: prepare, pattern, tune and show. See README.md for how to run them in the room.</p>
+<p>The classes are in the <a class="el" href="namespacepbl4__g2.html" title="PBL4 G2-1 two-projector alpha blending.">pbl4_g2</a> package, generated with M+ from the UML class diagrams (repository uml_diagrams). This file is written by hand: it holds the module-level functions (the main_py module box in the class diagram). </p>
 
 <p class="definition">Definition in file <a class="el" href="main_8py_source.html">main.py</a>.</p>
-</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="a02b051bab6331a5dceb11d11233c42a1" name="a02b051bab6331a5dceb11d11233c42a1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a02b051bab6331a5dceb11d11233c42a1">&#9670;&#160;</a></span>build_parser()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">build_parser </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Command line options. </p>
-<dl class="section return"><dt>Returns</dt><dd>argparse.ArgumentParser. </dd></dl>
-
-<p class="definition">Definition at line <a class="el" href="main_8py_source.html#l00044">44</a> of file <a class="el" href="main_8py_source.html">main.py</a>.</p>
-
-</div>
-</div>
-<a id="a32d7d7c3512d9c20200e05ea24ad082d" name="a32d7d7c3512d9c20200e05ea24ad082d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a32d7d7c3512d9c20200e05ea24ad082d">&#9670;&#160;</a></span>window_positions()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">window_positions </td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>settings</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>sides</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>screen_index</em></span><span class="paramdefsep"> = </span><span class="paramdefval">None</span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Where to open each side's window. </p>
-<p>Settings window_positions win; otherwise the external screens are used left to right.</p>
-<dl class="section return"><dt>Returns</dt><dd>Dict side -&gt; (x, y) or None. </dd></dl>
-
-<p class="definition">Definition at line <a class="el" href="main_8py_source.html#l00073">73</a> of file <a class="el" href="main_8py_source.html">main.py</a>.</p>
-
-</div>
-</div>
-<a id="a6bad10ae3b3a5bfa2612cfdd6bf6a999" name="a6bad10ae3b3a5bfa2612cfdd6bf6a999"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6bad10ae3b3a5bfa2612cfdd6bf6a999">&#9670;&#160;</a></span>main()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">main </td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>argv</em></span><span class="paramdefsep"> = </span><span class="paramdefval">None</span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Parse options, load settings, then show a picture or play a video. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">argv</td><td>Options; None reads sys.argv. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Exit code. </dd></dl>
-
-<p class="definition">Definition at line <a class="el" href="main_8py_source.html#l00096">96</a> of file <a class="el" href="main_8py_source.html">main.py</a>.</p>
-
-</div>
-</div>
-<a id="ac2b4672ccda22f99c538b29872fa64eb" name="ac2b4672ccda22f99c538b29872fa64eb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac2b4672ccda22f99c538b29872fa64eb">&#9670;&#160;</a></span>print_fingerprint()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">print_fingerprint </td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>pipeline</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>source_desc</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Print the code that must be the same on both Macs. </p>
-
-<p class="definition">Definition at line <a class="el" href="main_8py_source.html#l00151">151</a> of file <a class="el" href="main_8py_source.html">main.py</a>.</p>
-
-</div>
-</div>
-<a id="a84fa6839220bc633536426936210f24e" name="a84fa6839220bc633536426936210f24e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a84fa6839220bc633536426936210f24e">&#9670;&#160;</a></span>run_image()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">run_image </td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>args</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>settings</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>pipeline</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>sides</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Show (or save) a picture. </p>
-
-<p class="definition">Definition at line <a class="el" href="main_8py_source.html#l00158">158</a> of file <a class="el" href="main_8py_source.html">main.py</a>.</p>
-
-</div>
-</div>
-<a id="a03a69e268e40044e335956a2955e97a8" name="a03a69e268e40044e335956a2955e97a8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a03a69e268e40044e335956a2955e97a8">&#9670;&#160;</a></span>run_video()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">run_video </td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>args</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>settings</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>pipeline</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>sides</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>start_epoch</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Play a video on this Mac's side(s), synced with the other Mac. </p>
-
-<p class="definition">Definition at line <a class="el" href="main_8py_source.html#l00209">209</a> of file <a class="el" href="main_8py_source.html">main.py</a>.</p>
-
-</div>
-</div>
-<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
-<a id="a4e15fb63d6ccc8c921bf46ae6099b423" name="a4e15fb63d6ccc8c921bf46ae6099b423"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4e15fb63d6ccc8c921bf46ae6099b423">&#9670;&#160;</a></span>EXIT_OK</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">main.EXIT_OK</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="main_8py_source.html#l00041">41</a> of file <a class="el" href="main_8py_source.html">main.py</a>.</p>
-
-</div>
-</div>
-<a id="ac472c24877b15da824e827c26c9a24c2" name="ac472c24877b15da824e827c26c9a24c2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac472c24877b15da824e827c26c9a24c2">&#9670;&#160;</a></span>EXIT_READ_ERROR</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">main.EXIT_READ_ERROR</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="main_8py_source.html#l00041">41</a> of file <a class="el" href="main_8py_source.html">main.py</a>.</p>
-
-</div>
-</div>
-<a id="ae880a9a18da8f7a0362c02f1fb71407e" name="ae880a9a18da8f7a0362c02f1fb71407e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae880a9a18da8f7a0362c02f1fb71407e">&#9670;&#160;</a></span>EXIT_BAD_SETTINGS</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">main.EXIT_BAD_SETTINGS</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="main_8py_source.html#l00041">41</a> of file <a class="el" href="main_8py_source.html">main.py</a>.</p>
-
-</div>
-</div>
-</div><!-- contents -->
+</div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>

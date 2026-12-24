@@ -1,9 +1,6 @@
 var searchData=
 [
-  ['d_20do_0',['What w and d do',['../settings_ref.html#autotoc_md19',1,'']]],
-  ['design_1',['Design',['../design.html',1,'']]],
-  ['development_2',['Development',['../team.html#autotoc_md27',1,'']]],
-  ['do_3',['What w and d do',['../settings_ref.html#autotoc_md19',1,'']]],
-  ['docs_4',['Writing the docs',['../writing_docs.html',1,'']]],
-  ['documentation_5',['Documentation',['../team.html#autotoc_md28',1,'']]]
+  ['each_20laptop_0',['1. Install (each laptop)',['../setup.html#autotoc_md19',1,'']]],
+  ['example_1',['Example',['../settings_ref.html#autotoc_md15',1,'']]],
+  ['example_2',['Real example',['../writing_docs.html#autotoc_md33',1,'']]]
 ];
