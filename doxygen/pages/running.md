@@ -12,14 +12,15 @@ The examples use `--offset-x 1470`. Replace it with the value for your screens
 
 # 1. Build the pictures
 
+Choose one of the following commands. Running both writes the second result over the first in the same output folder. Use separate folders with `--out` to keep both.
+
 ```bash
 python3 main.py prepare --geometry     # geometry mode: tape-measure values
 python3 main.py prepare                # measured mode: overlap_px from config.json
 ```
 
 Run the same command on both laptops, with the same source picture and the same `config.json`.
-Plain `prepare` uses measured mode whenever `overlap_px` is set; if you measured with a tape, use
-`--geometry`.
+The `--geometry` option takes priority. Otherwise, `prepare` uses a nonzero `--overlap-px` value, then a nonzero value from the settings. If neither is available it uses geometry mode.
 
 # 2. Show the result
 
@@ -45,8 +46,7 @@ python3 main.py tune --side left --offset-x 1470
 | <kbd>s</kbd> or <kbd>S</kbd> | Save `overlap_px` and `gamma` to `config.json` and close |
 | <kbd>Esc</kbd> | Close without saving |
 
-A bright band means the gamma is too high or the overlap too small; a dark band means the
-opposite. Copy the saved values into `config.json` on the other laptop, then run `prepare` and
+After checking alignment, lower gamma or increase the overlap if the band is bright. For a dark band, try the reverse. Copy the saved values into `config.json` on the other laptop, then run `prepare` and
 `show` again.
 
 \note `tune` always shows the measured-mode mask. In geometry mode use it for the gamma only,
@@ -76,7 +76,7 @@ python3 main.py [--config config.json] [--out images] <command> [options]
 | `tune` | `--side`, `--offset-x N`, `--image PATH` | Changes overlap and gamma with keys |
 | `show` | `--side`, `--offset-x N`, `--what original\|blended\|pattern`, `--image PATH` | Shows one side full-screen |
 
-`--side` is `left` or `right` and is required. The default picture is
+`pattern`, `tune` and `show` require `--side left` or `--side right`. The `prepare` command builds both sides. The default picture is
 `images/original/panorama_lake.jpg`. Exit codes: 0 ok, 1 the picture could not be read, 2 wrong
 options. The options are defined in build_parser() in main.py.
 

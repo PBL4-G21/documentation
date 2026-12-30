@@ -2580,10 +2580,3 @@ details[open]>summary::before {
 .hidden {
   display: none;
 }
-
-html {
---timestamp: 'Thu Dec 24 2026';
-}
-span.timestamp { content: ' '; }
-span.timestamp:before { content: var(--timestamp); }
-

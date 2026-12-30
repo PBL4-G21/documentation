@@ -10,9 +10,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Two-Projector Alpha Blending · OverLap docs · PBL4 G2-1</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap"/>
+
+
+<link rel="stylesheet" href="local-fonts.css"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="dynsections.js"></script>
 <script type="text/javascript" src="codefolding.js"></script>
@@ -131,6 +131,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
 <div class="textblock"><p><a class="anchor" id="mainpage"></a></p>
 <p>OverLap shows one picture across two projectors. The strip where the two pictures overlap is lit twice, so it is brighter than the rest. The program builds a mask for each projector that fades its picture out across the strip, so the light of both adds up to normal brightness. One laptop drives each projector; the laptops are not connected.</p>
 <p>This documentation is made by Doxygen from the comments in the code (<span class="tt">image_blending_pbl4</span>) and from the pages in <span class="tt">documentation/doxygen/pages</span>. PBL4 Group G2-1, 2026.</p>
+<p>The <a class="el" href="setup.html" title="Setup guide">Setup guide</a> page gets you started. To check the result without projectors, compare the two images under <a class="el" href="testing.html" title="Testing">Testing</a>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Page  </th><th class="markdownTableHeadNone">What it covers  </th></tr>
@@ -145,25 +146,27 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><a class="el" href="testing.html" title="Testing">Testing</a>  </td><td class="markdownTableBodyNone">What has been checked and what is still open  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><a class="el" href="writing_docs.html" title="Writing the docs">Writing the docs</a>  </td><td class="markdownTableBodyNone">How to comment code and rebuild these pages  </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="coverage.html" title="Documentation coverage">Documentation coverage</a>  </td><td class="markdownTableBodyNone">Check Python documentation coverage and get the PDF from the full build  </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="writing_docs.html" title="Writing the docs">Writing the docs</a>  </td><td class="markdownTableBodyNone">How to comment code and rebuild these pages  </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><a class="el" href="team.html" title="Team">Team</a>  </td><td class="markdownTableBodyNone">Members and roles  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
 How it works</h1>
 <p><span class="tt">prepare</span> takes one picture through five steps; <span class="tt">show</span> then puts one side on its projector:</p>
 <table class="ol-steps">
 <tr>
 <td><b class="n">1</b><code>Configurator</code>Read config.json and build the two projectors.</td><td><b class="n">2</b><code>MaskGenerator</code>Build a fade mask for each projector.</td><td><b class="n">3</b><code>ImageSplitter</code>Cut the source picture into a left and a right part.</td><td><b class="n">4</b><code>apply_mask()</code>Multiply each part by its mask and save it.</td><td><b class="n">5</b><code>ImageOutput</code>Show one side full-screen on the projector.</td></tr>
 </table>
-<p><a class="el" href="classpbl4__g2_1_1blending__app_1_1_blending_app.html" title="The application: one method per command.">pbl4_g2::blending_app::BlendingApp</a> runs these steps, one method per command.</p>
+<p><a class="el" href="classpbl4__g2_1_1blending__app_1_1BlendingApp.html" title="The application: one method per command.">pbl4_g2::blending_app::BlendingApp</a> runs these steps, one method per command.</p>
 <div class="ol-eq"> light_left + light_right = 1 &#160;<span>everywhere in the overlap</span><br  />
- mask = light<sup>1/γ</sup> &#160;<span>γ: projector gamma, from config.json</span> </div><p>The full explanation, with the diagrams, is on the <a class="el" href="design.html" title="Design">Design</a> page.</p>
+ mask = light<sup>1/γ</sup> &#160;<span>γ: projector gamma, from config.json</span> </div><p>The <a class="el" href="design.html" title="Design">Design</a> page explains how the weights change across the image. With the supplied settings, two 1280-pixel frames share 587 columns, giving a combined width of 1973 pixels.</p>
 <div class="image">
 <img src="Class_Overview.png" alt="" width="100%"/>
 <div class="caption">
 Class overview: the main classes and how they are connected</div></div>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
 Code map</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -201,7 +204,7 @@ Code map</h1>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">OverLap · PBL4 G2-1 · Generated on <span class="timestamp"></span> for OverLap by <a href="https://www.doxygen.org/index.html">Doxygen</a> 1.18.0</li>
+    <li class="footer">OverLap · PBL4 G2-1 · Generated by <a href="https://www.doxygen.org/index.html">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

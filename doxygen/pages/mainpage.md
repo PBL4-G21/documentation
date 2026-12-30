@@ -10,6 +10,8 @@ This documentation is made by Doxygen from the comments in the code
 (`image_blending_pbl4`) and from the pages in `documentation/doxygen/pages`.
 PBL4 Group G2-1, 2026.
 
+The @ref setup page gets you started. To check the result without projectors, compare the two images under @ref testing.
+
 | Page | What it covers |
 |---|---|
 | @ref setup | Install on each laptop, try it without projectors, set up the room |
@@ -17,6 +19,7 @@ PBL4 Group G2-1, 2026.
 | @ref settings_ref | Every field of `config.json` |
 | @ref design | The UML diagrams, the geometry and the mask formulas |
 | @ref testing | What has been checked and what is still open |
+| @ref coverage | Check Python documentation coverage and get the PDF from the full build |
 | @ref writing_docs | How to comment code and rebuild these pages |
 | @ref team | Members and roles |
 
@@ -39,7 +42,7 @@ light_left + light_right = 1 &nbsp;<span>everywhere in the overlap</span><br/>
 mask = light<sup>1/γ</sup> &nbsp;<span>γ: projector gamma, from config.json</span>
 </div>
 
-The full explanation, with the diagrams, is on the @ref design page.
+The @ref design page explains how the weights change across the image. With the supplied settings, two 1280-pixel frames share 587 columns, giving a combined width of 1973 pixels.
 
 \image html Class_Overview.png "Class overview: the main classes and how they are connected" width=100%
 

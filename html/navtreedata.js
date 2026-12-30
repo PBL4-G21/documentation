@@ -59,7 +59,7 @@ var NAVTREE =
 
 var NAVTREEINDEX =
 [
-"____init_____8py_source.html"
+"____init_____8py.html"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

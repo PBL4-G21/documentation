@@ -27,13 +27,17 @@ windows.
 
 # 2. Try it without projectors
 
+The application saves the computed projector settings when it runs. Use a copy for this example so the real calibration and images stay intact.
+
 ```bash
-python3 main.py prepare                                        # writes masks, pictures, previews
-python3 main.py pattern --side left --save left_pattern.png    # writes the ruler to a file
+mkdir -p demo
+cp config.json demo/room.json
+python3 main.py --config demo/room.json --out demo prepare
+python3 main.py --config demo/room.json pattern --side left --save demo/left_pattern.png
+python3 main.py --config demo/room.json pattern --side right --save demo/right_pattern.png
 ```
 
-Open `images/preview/preview_1_no_blending.png` and `preview_2_blended.png` to compare the
-simulated screen before and after.
+Open the two files in `demo/preview/` and compare them with the images on the @ref testing page. The settings copy resets each time you repeat the copy command.
 
 # 3. Set up the room
 

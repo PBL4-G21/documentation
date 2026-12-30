@@ -48,13 +48,9 @@ pbl4_g2::tuner_output::TunerOutput. Each child implements `run()`.
 
 In measured mode the two pictures lie side by side at the same height:
 
-```
-|<----------- width ----------->|
-|   left picture                |
-                    |<----------- width ----------->|
-                    |   right picture               |
-                    |<-overlap->|
-```
+For the supplied example, the left frame spans columns 0–1279 and the right frame spans 693–1972. Both projectors display columns 693–1279.
+
+@image html overlap.svg "Shared columns and ideal light contributions in the measured example." width=100%
 
 <div class="ol-eq">
 screen width [px] = 2 · width − overlap_px
@@ -111,3 +107,10 @@ See pbl4_g2::mask_generator::MaskGenerator::apply_gamma().
 pbl4_g2::screen_simulator::ScreenSimulator turns both pictures into light, adds them and
 turns the sum back into pixel values. It uses the same gamma as the masks, so the preview
 looks right for any gamma. A wrong gamma only shows on the real screen.
+
+
+# Python imports
+
+@image html dependencies.svg "Each arrow follows an import from one Python module to another." width=100%
+
+The checked build updates this figure with Graphviz when available. The UML diagrams above show the intended design. The import diagram shows static dependencies in the Python source.

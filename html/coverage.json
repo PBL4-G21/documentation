@@ -1,0 +1,41 @@
+{
+  "edition": "0.1.0",
+  "built_utc": "2026-12-30T06:19:29+00:00",
+  "python_source_sha256": "a4cef4d1b120bcfcec7aa989094452d0831ede12773b13af303acf0fcc6dd68e",
+  "coverage": {
+    "Files": {
+      "documented": 12,
+      "total": 12
+    },
+    "Classes": {
+      "documented": 10,
+      "total": 10
+    },
+    "Methods": {
+      "documented": 51,
+      "total": 51
+    },
+    "Module functions": {
+      "documented": 5,
+      "total": 5
+    },
+    "Parameters": {
+      "documented": 79,
+      "total": 79
+    },
+    "Return values": {
+      "documented": 39,
+      "total": 39
+    },
+    "Attributes": {
+      "documented": 31,
+      "total": 31
+    },
+    "Module constants": {
+      "documented": 1,
+      "total": 1
+    }
+  },
+  "missing": [],
+  "doxygen_warnings": 0
+}

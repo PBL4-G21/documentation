@@ -10,9 +10,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Design · OverLap docs · PBL4 G2-1</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap"/>
+
+
+<link rel="stylesheet" href="local-fonts.css"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="dynsections.js"></script>
 <script type="text/javascript" src="codefolding.js"></script>
@@ -130,19 +130,19 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('design.html','
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md_doxygen_2pages_2design"></a></p>
 <p>The UML diagrams are in the <span class="tt">uml_diagrams</span> repository: <span class="tt">PBL4_G2_UMLDiagram.asta</span> and one PNG per diagram. The Python files in <span class="tt">pbl4_g2/</span> were generated from the class diagrams with M+ and then filled with our code. Doxygen copies the PNGs from <span class="tt">uml_diagrams</span>, so rebuild these pages after a diagram changes.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md0"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
 Use cases</h1>
 <div class="image">
 <img src="UseCase.png" alt="" width="90%"/>
 <div class="caption">
 Use cases: what the operator does with the system</div></div>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
 Classes</h1>
 <div class="image">
 <img src="Class_Overview.png" alt="" width="100%"/>
 <div class="caption">
 Class overview: the whole program</div></div>
-<p><a class="el" href="classpbl4__g2_1_1blending__app_1_1_blending_app.html" title="The application: one method per command.">pbl4_g2::blending_app::BlendingApp</a> creates every other object. The two detailed views split the classes by job.</p>
+<p><a class="el" href="classpbl4__g2_1_1blending__app_1_1BlendingApp.html" title="The application: one method per command.">pbl4_g2::blending_app::BlendingApp</a> creates every other object. The two detailed views split the classes by job.</p>
 <div class="image">
 <img src="Class_Geometry.png" alt="" width="100%"/>
 <div class="caption">
@@ -151,8 +151,8 @@ Geometry: the calculation classes</div></div>
 <img src="Class_AppOutput.png" alt="" width="100%"/>
 <div class="caption">
 Application and projector output</div></div>
-<p><a class="el" href="classpbl4__g2_1_1projector__output_1_1_projector_output.html" title="Parent class: one full-screen OpenCV window on one projector.">pbl4_g2::projector_output::ProjectorOutput</a> is the abstract parent of the three windows <a class="el" href="classpbl4__g2_1_1image__output_1_1_image_output.html" title="Shows one still picture full-screen until a key is pressed.">pbl4_g2::image_output::ImageOutput</a>, <a class="el" href="classpbl4__g2_1_1pattern__output_1_1_pattern_output.html" title="Shows a ruler pattern used to measure the overlap.">pbl4_g2::pattern_output::PatternOutput</a> and <a class="el" href="classpbl4__g2_1_1tuner__output_1_1_tuner_output.html" title="Live tuner on the projector: change the overlap and gamma with keys.">pbl4_g2::tuner_output::TunerOutput</a>. Each child implements <span class="tt">run()</span>.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+<p><a class="el" href="classpbl4__g2_1_1projector__output_1_1ProjectorOutput.html" title="Parent class: one full-screen OpenCV window on one projector.">pbl4_g2::projector_output::ProjectorOutput</a> is the abstract parent of the three windows <a class="el" href="classpbl4__g2_1_1image__output_1_1ImageOutput.html" title="Shows one still picture full-screen until a key is pressed.">pbl4_g2::image_output::ImageOutput</a>, <a class="el" href="classpbl4__g2_1_1pattern__output_1_1PatternOutput.html" title="Shows a ruler pattern used to measure the overlap.">pbl4_g2::pattern_output::PatternOutput</a> and <a class="el" href="classpbl4__g2_1_1tuner__output_1_1TunerOutput.html" title="Live tuner on the projector: change the overlap and gamma with keys.">pbl4_g2::tuner_output::TunerOutput</a>. Each child implements <span class="tt">run()</span>.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
 From the picture file to the projectors</h1>
 <div class="image">
 <img src="Activity_ShowBlendedImage.png" alt="" width="70%"/>
@@ -166,7 +166,7 @@ Communication: objects working together in prepare and show</div></div>
 <img src="Deployment.png" alt="" width="90%"/>
 <div class="caption">
 Deployment: one laptop per projector</div></div>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
 Overlap</h1>
 <p><span class="tt">prepare</span> can get the overlap in two ways. They do not update each other.</p>
 <table class="markdownTable">
@@ -177,26 +177,26 @@ Overlap</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Command  </td><td class="markdownTableBodyNone"><span class="tt">prepare --geometry</span>  </td><td class="markdownTableBodyNone"><span class="tt">prepare</span> when an overlap is set  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Masks  </td><td class="markdownTableBodyNone"><a class="el" href="classpbl4__g2_1_1mask__generator_1_1_mask_generator.html#ac82bbff22a68f1a8c6c41315976adb1e" title="Geometry mode: the mask of every projector.">pbl4_g2::mask_generator::MaskGenerator::generate()</a>  </td><td class="markdownTableBodyNone"><a class="el" href="classpbl4__g2_1_1mask__generator_1_1_mask_generator.html#adcb9adee1d8fbd73a023ffbdbecd614b" title="Measured mode: left and right masks from an overlap in pixels.">pbl4_g2::mask_generator::MaskGenerator::from_overlap_pixels()</a>  </td></tr>
+<td class="markdownTableBodyNone">Masks  </td><td class="markdownTableBodyNone"><a class="el" href="classpbl4__g2_1_1mask__generator_1_1MaskGenerator.html#ac82bbff22a68f1a8c6c41315976adb1e" title="Geometry mode: the mask of every projector.">pbl4_g2::mask_generator::MaskGenerator::generate()</a>  </td><td class="markdownTableBodyNone"><a class="el" href="classpbl4__g2_1_1mask__generator_1_1MaskGenerator.html#adcb9adee1d8fbd73a023ffbdbecd614b" title="Measured mode: left and right masks from an overlap in pixels.">pbl4_g2::mask_generator::MaskGenerator::from_overlap_pixels()</a>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Cutting  </td><td class="markdownTableBodyNone"><a class="el" href="classpbl4__g2_1_1image__splitter_1_1_image_splitter.html#a6e6a12c1eb01b243833e1fc1b749306e" title="Geometry mode: cut the source with forward ray tracing.">pbl4_g2::image_splitter::ImageSplitter::split()</a>  </td><td class="markdownTableBodyNone"><a class="el" href="classpbl4__g2_1_1image__splitter_1_1_image_splitter.html#ad41ff325893737969b7479f008913c04" title="Measured mode: cut the source using an overlap in pixels.">pbl4_g2::image_splitter::ImageSplitter::split_by_overlap()</a>  </td></tr>
+<td class="markdownTableBodyNone">Cutting  </td><td class="markdownTableBodyNone"><a class="el" href="classpbl4__g2_1_1image__splitter_1_1ImageSplitter.html#a6e6a12c1eb01b243833e1fc1b749306e" title="Geometry mode: cut the source with forward ray tracing.">pbl4_g2::image_splitter::ImageSplitter::split()</a>  </td><td class="markdownTableBodyNone"><a class="el" href="classpbl4__g2_1_1image__splitter_1_1ImageSplitter.html#ad41ff325893737969b7479f008913c04" title="Measured mode: cut the source using an overlap in pixels.">pbl4_g2::image_splitter::ImageSplitter::split_by_overlap()</a>  </td></tr>
 </table>
 <p>In measured mode the two pictures lie side by side at the same height:</p>
-<div class="fragment"><div class="line">|&lt;----------- width -----------&gt;|</div>
-<div class="line">|   left picture                |</div>
-<div class="line">                    |&lt;----------- width -----------&gt;|</div>
-<div class="line">                    |   right picture               |</div>
-<div class="line">                    |&lt;-overlap-&gt;|</div>
-</div><!-- fragment --><div class="ol-eq"> screen width [px] = 2 · width − overlap_px </div><h1 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+<p>For the supplied example, the left frame spans columns 0–1279 and the right frame spans 693–1972. Both projectors display columns 693–1279.</p>
+<div class="image">
+<object type="image/svg+xml" data="overlap.svg" width="100%" style="pointer-events: none;"></object>
+<div class="caption">
+Shared columns and ideal light contributions in the measured example.</div></div>
+<div class="ol-eq"> screen width [px] = 2 · width − overlap_px </div><h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
 Geometry</h1>
 <p>The screen is the plane z = 0, x points right, y points down, and the projectors sit at z &lt; 0 facing +z. All lengths are in metres. Each projector is a pinhole model: a pixel is a ray from the lens.</p>
 <ul>
-<li><b>Forward ray tracing</b> finds the screen point each pixel lights (<a class="el" href="classpbl4__g2_1_1projector_1_1_projector.html#acc376f298937be0dc3f38a34b55a46c8" title="Forward ray tracing: where each pixel lands on the screen.">pbl4_g2::projector::Projector::screen_points()</a>).</li>
-<li><b>Inverse ray tracing</b> finds the pixel that lights a given screen point (<a class="el" href="classpbl4__g2_1_1projector_1_1_projector.html#a3a845059f843e3ce4acb2c1868d5cd9d" title="Inverse ray tracing: which pixel lights each screen point.">pbl4_g2::projector::Projector::screen_to_pixel()</a>).</li>
+<li><b>Forward ray tracing</b> finds the screen point each pixel lights (<a class="el" href="classpbl4__g2_1_1projector_1_1Projector.html#acc376f298937be0dc3f38a34b55a46c8" title="Forward ray tracing: where each pixel lands on the screen.">pbl4_g2::projector::Projector::screen_points()</a>).</li>
+<li><b>Inverse ray tracing</b> finds the pixel that lights a given screen point (<a class="el" href="classpbl4__g2_1_1projector_1_1Projector.html#a3a845059f843e3ce4acb2c1868d5cd9d" title="Inverse ray tracing: which pixel lights each screen point.">pbl4_g2::projector::Projector::screen_to_pixel()</a>).</li>
 </ul>
 <div class="ol-eq"> throw ratio = distance to screen / width of the projected picture<br  />
  overlap [px] ≈ (picture width − lens distance) / picture width · resolution width </div><p>The model assumes both projectors are level, at the same height and pointing straight at the screen, with no lens shift or keystone.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
 Masks</h1>
 <p>A mask is a number from 0 to 1 for each projector pixel. Outside the overlap it is 1.</p>
 <ul>
@@ -206,13 +206,20 @@ Masks</h1>
 </ul>
 <div class="ol-eq"> type A = 1 / n<br  />
  type B = d<sub>own</sub> / (d<sub>left</sub> + d<sub>right</sub>)<br  />
- measured (left) = 1 − (i + 0.5) / overlap_px &#160;<span>i: column inside the overlap</span> </div><h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
+ measured (left) = 1 − (i + 0.5) / overlap_px &#160;<span>i: column inside the overlap</span> </div><h1 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
 Gamma</h1>
 <p>A projector turns pixel value v (0..1) into light v<sup>γ</sup>. The <b>light</b> of both projectors has to add up to 1, so the mask is corrected last:</p>
-<div class="ol-eq"> mask = share of the light<sup>1/γ</sup> </div><p>See <a class="el" href="classpbl4__g2_1_1mask__generator_1_1_mask_generator.html#a8a748c3a107b3cd07913b10f92c59218" title="Gamma correction of a mask: alpha^(1/gamma).">pbl4_g2::mask_generator::MaskGenerator::apply_gamma()</a>.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
+<div class="ol-eq"> mask = share of the light<sup>1/γ</sup> </div><p>See <a class="el" href="classpbl4__g2_1_1mask__generator_1_1MaskGenerator.html#a8a748c3a107b3cd07913b10f92c59218" title="Gamma correction of a mask: alpha^(1/gamma).">pbl4_g2::mask_generator::MaskGenerator::apply_gamma()</a>.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
 Preview</h1>
-<p><a class="el" href="classpbl4__g2_1_1screen__simulator_1_1_screen_simulator.html" title="Simulates the screen when both projectors are on (for the preview).">pbl4_g2::screen_simulator::ScreenSimulator</a> turns both pictures into light, adds them and turns the sum back into pixel values. It uses the same gamma as the masks, so the preview looks right for any gamma. A wrong gamma only shows on the real screen. </p>
+<p><a class="el" href="classpbl4__g2_1_1screen__simulator_1_1ScreenSimulator.html" title="Simulates the screen when both projectors are on (for the preview).">pbl4_g2::screen_simulator::ScreenSimulator</a> turns both pictures into light, adds them and turns the sum back into pixel values. It uses the same gamma as the masks, so the preview looks right for any gamma. A wrong gamma only shows on the real screen.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
+Python imports</h1>
+<div class="image">
+<object type="image/svg+xml" data="dependencies.svg" width="100%" style="pointer-events: none;"></object>
+<div class="caption">
+Each arrow follows an import from one Python module to another.</div></div>
+<p>The checked build updates this figure with Graphviz when available. The UML diagrams above show the intended design. The import diagram shows static dependencies in the Python source. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
@@ -228,7 +235,7 @@ Preview</h1>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">OverLap · PBL4 G2-1 · Generated on <span class="timestamp"></span> for OverLap by <a href="https://www.doxygen.org/index.html">Doxygen</a> 1.18.0</li>
+    <li class="footer">OverLap · PBL4 G2-1 · Generated by <a href="https://www.doxygen.org/index.html">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

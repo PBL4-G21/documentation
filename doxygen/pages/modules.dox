@@ -48,3 +48,7 @@
 /** @namespace pbl4_g2::tuner_output
  *  @brief Full-screen window for changing the overlap and gamma with keys.
  */
+
+/** @file pbl4_g2/__init__.py
+ *  @brief Marks pbl4_g2 as the Python package for the two-projector application.
+ */

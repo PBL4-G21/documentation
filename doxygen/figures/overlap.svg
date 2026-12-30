@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 366" width="1020" height="366" role="img" aria-labelledby="title desc">
+ <title id="title">Two 1280-pixel frames share 587 columns</title>
+ <desc id="desc">The left frame starts at column zero. The right starts at 693. The light weights change in opposite directions through column 1279. The last column is 1972.</desc>
+ <rect width="1020" height="366" fill="white"/>
+ <g font-family="Inter,Arial,sans-serif" font-size="18" fill="#243044">
+  <text x="60" y="29" font-weight="bold" letter-spacing="1.6" font-size="15">HORIZONTAL COVERAGE</text>
+  <text x="960" y="29" fill="#4b5160" text-anchor="end">1973 px combined</text>
+  <rect x="376.12" y="45" width="267.76" height="265" fill="#eef2ff"/>
+  <rect x="60" y="54" width="583.88" height="38" rx="5" fill="#2457e6"/>
+  <rect x="376.12" y="98" width="583.88" height="38" rx="5" fill="#00786f"/>
+  <g fill="white" font-weight="bold"><text x="77" y="80">Left · 1280 px</text><text x="942" y="124" text-anchor="end">Right · 1280 px</text></g>
+  <g stroke="#7483a6" stroke-dasharray="4 5"><path d="M376.12 44V310 M643.88 44V310"/></g>
+  <text x="510" y="165" text-anchor="middle" font-weight="bold">587 px overlap</text>
+  <text x="60" y="183" font-weight="bold" letter-spacing="1.6" font-size="15">SHARE OF LIGHT</text>
+  <path d="M60 205H960M60 310H960" stroke="#cbd4e6" fill="none"/>
+  <text x="49" y="211" text-anchor="end" font-size="16">1</text><text x="49" y="316" text-anchor="end" font-size="16">0</text>
+  <path d="M60 205 H376.12 L643.88 310 H960" stroke="#2457e6" stroke-width="4.5" fill="none"/>
+  <path d="M60 310 H376.12 L643.88 205 H960" stroke="#00786f" stroke-width="4.5" fill="none"/>
+  <circle cx="510" cy="257.5" r="5" fill="#13213b"/>
+  <text x="206" y="263" text-anchor="middle" fill="#224cc2">Left only</text>
+  <text x="806" y="263" text-anchor="middle" fill="#006860">Right only</text>
+  <g font-size="16" fill="#4b5160"><text x="60" y="341">0</text><text x="376.12" y="341" text-anchor="middle">693</text><text x="643.88" y="341" text-anchor="middle">1280</text><text x="960" y="341" text-anchor="end">1973 px</text></g>
+ </g>
+</svg>

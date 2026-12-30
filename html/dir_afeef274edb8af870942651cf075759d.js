@@ -1,6 +1,6 @@
 var dir_afeef274edb8af870942651cf075759d =
 [
-    [ "__init__.py", "____init_____8py_source.html", null ],
+    [ "__init__.py", "____init_____8py.html", null ],
     [ "blending_app.py", "blending__app_8py.html", "blending__app_8py" ],
     [ "configurator.py", "configurator_8py.html", "configurator_8py" ],
     [ "image_output.py", "image__output_8py.html", "image__output_8py" ],

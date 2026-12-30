@@ -1,6 +1,5 @@
 var searchData=
 [
-  ['pattern_5foutput_2epy_0',['pattern_output.py',['../pattern__output_8py.html',1,'']]],
-  ['projector_2epy_1',['projector.py',['../projector_8py.html',1,'']]],
-  ['projector_5foutput_2epy_2',['projector_output.py',['../projector__output_8py.html',1,'']]]
+  ['main_2epy_0',['main.py',['../main_8py.html',1,'']]],
+  ['mask_5fgenerator_2epy_1',['mask_generator.py',['../mask__generator_8py.html',1,'']]]
 ];

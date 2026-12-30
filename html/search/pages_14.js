@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['up_20the_20room_0',['3. Set up the room',['../setup.html#autotoc_md21',1,'']]],
-  ['use_20cases_1',['Use cases',['../design.html#autotoc_md0',1,'']]]
+  ['up_20the_20room_0',['3. Set up the room',['../setup.html#autotoc_md23',1,'']]],
+  ['use_20cases_1',['Use cases',['../design.html#autotoc_md1',1,'']]]
 ];

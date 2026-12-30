@@ -10,9 +10,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Writing the docs · OverLap docs · PBL4 G2-1</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap"/>
+
+
+<link rel="stylesheet" href="local-fonts.css"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="dynsections.js"></script>
 <script type="text/javascript" src="codefolding.js"></script>
@@ -130,25 +130,28 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('writing_docs.h
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md_doxygen_2pages_2writing-docs"></a></p>
 <p>These pages and the class reference are built by Doxygen from two sources: the <span class="tt">"""!</span> comments in the code, and the Markdown pages in <span class="tt">documentation/doxygen/pages</span>.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md28"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md32"></a>
 Build the HTML</h1>
 <p>Install Doxygen 1.18 or newer (<span class="tt">brew install doxygen</span>, or the Doxygen app from doxygen.nl). Clone the three repositories next to each other and keep these folder names:</p>
 <div class="fragment"><div class="line">documentation/          Doxyfile, pages, theme, html output</div>
 <div class="line">image_blending_pbl4/    the code: main.py and pbl4_g2/</div>
 <div class="line">uml_diagrams/           the UML pictures</div>
-</div><!-- fragment --><p>Pull all three, then run from the <span class="tt">documentation</span> folder:</p>
-<div class="fragment"><div class="line">rm -rf html</div>
-<div class="line">doxygen doxygen/Doxyfile</div>
+</div><!-- fragment --><p>Run the following commands from a clean working copy of <span class="tt">documentation</span>. Keep the three folders side by side. Use Python 3.10 or newer and Doxygen 1.18.0. On macOS, if needed, run <span class="tt">export PATH="/Applications/Doxygen.app/Contents/Resources:$PATH"</span>.</p>
+<div class="fragment"><div class="line">python3 -m venv ../.venv-overlap</div>
+<div class="line">source ../.venv-overlap/bin/activate</div>
+<div class="line">python3 -m pip install -r tools/requirements.txt</div>
+<div class="line">python3 tools/package.py</div>
 <div class="line">open html/index.html</div>
-</div><!-- fragment --><p><span class="tt">rm -rf html</span> removes pages of files that no longer exist; Doxygen does not delete them itself. On a Mac with only the Doxygen app, use <span class="tt">/Applications/Doxygen.app/Contents/Resources/doxygen doxygen/Doxyfile</span>.</p>
-<p>Warnings go to <span class="tt">doxygen-warnings.log</span>. The file should be empty: each line names a file, a line number and what is missing. <span class="tt">html</span> is committed, so build it again and commit it when the code comments, pages or diagrams change.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md29"></a>
+</div><!-- fragment --><p>The checked build verifies the seven original template files, matches Doxygen XML to Python declarations, checks local links and creates the PDF and offline ZIP. It uses local fonts in the generated pages. Review <span class="tt">doxygen-warnings.log</span> if the check fails. Install Graphviz to refresh the import diagram after dependency changes.</p>
+<p>The repository tracks <span class="tt">html/</span>. The full build replaces that generated folder only after its checks pass. Review the changes before committing. For a basic preview in a fresh copy, use <span class="tt">doxygen doxygen/Doxyfile</span>. This writes HTML directly and skips coverage, offline packaging and PDF generation.</p>
+<p>Extract <span class="tt">../2-Documentation/doxygen-html.zip</span> on another Mac. With Wi-Fi off, open <span class="tt">index.html</span>, inspect the Design diagrams and Testing images, search for MaskGenerator and follow its source link.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md33"></a>
 Files</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">File  </th><th class="markdownTableHeadNone">What it is  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">doxygen/Doxyfile</span>  </td><td class="markdownTableBodyNone">The shared settings. Lists only what differs from the defaults  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">doxygen/Doxyfile</span>  </td><td class="markdownTableBodyNone">The shared settings. Reads the Python and UML repositories beside this folder  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">doxygen/theme/header.html</span>, <span class="tt">footer.html</span>  </td><td class="markdownTableBodyNone">Page frame with the OverLap mark and wordmark  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -164,7 +167,7 @@ Files</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">../uml_diagrams/*.png</span>  </td><td class="markdownTableBodyNone">UML pictures used on the Design page  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md30"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md34"></a>
 Comment style (Python)</h1>
 <p>Every file, class, method, function and module-level constant gets a Doxygen comment.</p>
 <table class="markdownTable">
@@ -195,7 +198,7 @@ Comment style (Python)</h1>
 <li>Do not repeat the code. Explain <em>why</em> when it is not obvious.</li>
 <li>Keep the <span class="tt">!</span> after <span class="tt">"""</span>: without it Doxygen treats the text as plain and ignores the <span class="tt">@</span> commands.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md31"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md35"></a>
 Files generated with M+</h2>
 <p>The files in <span class="tt">pbl4_g2/</span> were generated with M+. It keeps only the text between <span class="tt"># ˅</span> and <span class="tt"># ˄</span> when it generates again, so <b>every comment must be inside such a region</b>:</p>
 <table class="markdownTable">
@@ -215,7 +218,7 @@ Files generated with M+</h2>
 <td class="markdownTableBodyNone">Class constant  </td><td class="markdownTableBodyNone"><span class="tt">## @var NAME</span> in the region under <span class="tt">class ...:</span>  </td></tr>
 </table>
 <p>The <span class="tt">@fn</span> line must repeat the exact parameter list. Update it when the constructor changes. Leave an empty line between a <span class="tt">##</span> block and the closing <span class="tt"># ˄</span>, otherwise the marker becomes part of the text.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md32"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md36"></a>
 Template</h2>
 <p>A new class in the M+ layout:</p>
 <div class="fragment"><div class="line"><span class="comment">#!/usr/bin/env python</span></div>
@@ -284,10 +287,10 @@ Template</h2>
 <div class="line"><span class="stringliteral">        &quot;&quot;&quot;</span></div>
 <div class="line">        <span class="keywordflow">return</span> np.clip(image.astype(np.float32), 0, 255).astype(np.uint8)</div>
 <div class="line">        <span class="comment"># ˄</span></div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md33"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md37"></a>
 Real example</h2>
-<p><a class="el" href="classpbl4__g2_1_1mask__generator_1_1_mask_generator.html" title="Builds the blending mask of each projector.">pbl4_g2::mask_generator::MaskGenerator</a> is a complete example: the file comment explains the idea, the constants and attributes have a comment, and every method has <span class="tt">@brief</span>, <span class="tt">@param[in]</span> and <span class="tt">@return</span>. Open it from the <b>Classes</b> tab and compare with its <a href="mask__generator_8py_source.html">source</a>.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md34"></a>
+<p><a class="el" href="classpbl4__g2_1_1mask__generator_1_1MaskGenerator.html" title="Builds the blending mask of each projector.">pbl4_g2::mask_generator::MaskGenerator</a> is a complete example: the file comment explains the idea, the constants and attributes have a comment, and the methods document their parameters and return values where applicable. Open it from the <b>Classes</b> tab and compare with its <a href="mask__generator_8py_source.html">source</a>.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md38"></a>
 Adding a page</h1>
 <ol type="1">
 <li>Make a Markdown file in <span class="tt">doxygen/pages</span>, for example <span class="tt">results.md</span>.</li>
@@ -295,11 +298,10 @@ Adding a page</h1>
 <div class="line">=======</div>
 </div><!-- fragment --></li>
 <li>Link to it from other pages with <span class="tt">@ref results</span>.</li>
-<li>To put it in the top menu, add a line to <span class="tt">doxygen/theme/DoxygenLayout.xml</span>: <div class="fragment"><div class="line">&lt;tab type=&quot;user&quot; url=&quot;@ref results&quot; title=&quot;Results&quot;/&gt;</div>
-</div><!-- fragment --></li>
-<li>Pictures: put the file in a folder listed in <span class="tt">IMAGE_PATH</span> in the Doxyfile and write <span class="tt">\image html file.png "Caption" width=80%</span>.</li>
+<li>Link new pages from an existing guide page. The seven theme files, including the navigation layout, must match the team template for the checked build to pass.</li>
+<li>Save pictures in a folder listed in <span class="tt">IMAGE_PATH</span> and include them with <span class="tt">\image html file.png "Caption" width=80%</span>.</li>
 </ol>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md35"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md39"></a>
 Look</h1>
 <p>The theme follows the OverLap brand kit (<span class="tt">Brand/</span> in the shared folder): blue <span class="tt">#2457e6</span>, dark ground <span class="tt">#0f1115</span>, Space Grotesk for headings and Inter for text. The page follows the computer's light or dark setting; the switch in the top bar changes it. Keep titles plain. </p>
 </div></div><!-- contents -->
@@ -317,7 +319,7 @@ Look</h1>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">OverLap · PBL4 G2-1 · Generated on <span class="timestamp"></span> for OverLap by <a href="https://www.doxygen.org/index.html">Doxygen</a> 1.18.0</li>
+    <li class="footer">OverLap · PBL4 G2-1 · Generated by <a href="https://www.doxygen.org/index.html">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

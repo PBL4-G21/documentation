@@ -18,9 +18,11 @@ pbl4_g2::configurator::Configurator loads and saves the file.
     "projected_image_width_m": 1.735,
     "distance_to_screen_m": 2.176
   },
-  "projectors": [ ... ]
+  "projectors": [{}, {}]
 }
 ```
+
+The two objects in `projectors` are placeholders. On startup, the application fills both from `measured`. Keep both entries in the list.
 
 # Fields
 
@@ -30,7 +32,7 @@ pbl4_g2::configurator::Configurator loads and saves the file.
 | `measured.distance_between_lenses_m` | Distance between the two lenses [m] |
 | `measured.projected_image_width_m` | Width of ONE projected picture on the screen [m] |
 | `measured.distance_to_screen_m` | Distance from the lenses to the screen [m] |
-| `overlap_px` | Overlap [px]. Used in measured mode; `tune` writes it. Without it `prepare` uses geometry mode |
+| `overlap_px` | Overlap [px]. Used in measured mode; `tune` writes it. With zero or no configured value, `prepare` uses geometry mode unless a positive overlap is supplied on the command line |
 | `gamma` | Projector gamma, used in both modes; `tune` writes it. 2.2 if missing |
 | `projectors` | Name, position, resolution and throw ratio of both projectors. Do not edit |
 
@@ -44,7 +46,7 @@ With the example values:
 
 <div class="ol-eq">
 throw ratio = 2.176 / 1.735 = 1.254<br/>
-overlap = (1.735 − 0.939) / 1.735 · 1280 = 587 px
+overlap ≈ (1.735 − 0.939) / 1.735 · 1280 ≈ 587 px
 </div>
 
 pbl4_g2::configurator::Configurator::update_projectors() does the first calculation. The lenses

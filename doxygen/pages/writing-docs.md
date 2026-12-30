@@ -17,27 +17,27 @@ image_blending_pbl4/    the code: main.py and pbl4_g2/
 uml_diagrams/           the UML pictures
 ```
 
-Pull all three, then run from the `documentation` folder:
+Run the following commands from a clean working copy of `documentation`. Keep the three folders side by side. Use Python 3.10 or newer and Doxygen 1.18.0. On macOS, if needed, run `export PATH="/Applications/Doxygen.app/Contents/Resources:$PATH"`.
 
 ```bash
-rm -rf html
-doxygen doxygen/Doxyfile
+python3 -m venv ../.venv-overlap
+source ../.venv-overlap/bin/activate
+python3 -m pip install -r tools/requirements.txt
+python3 tools/package.py
 open html/index.html
 ```
 
-`rm -rf html` removes pages of files that no longer exist; Doxygen does not delete them itself.
-On a Mac with only the Doxygen app, use
-`/Applications/Doxygen.app/Contents/Resources/doxygen doxygen/Doxyfile`.
+The checked build verifies the seven original template files, matches Doxygen XML to Python declarations, checks local links and creates the PDF and offline ZIP. It uses local fonts in the generated pages. Review `doxygen-warnings.log` if the check fails. Install Graphviz to refresh the import diagram after dependency changes.
 
-Warnings go to `doxygen-warnings.log`. The file should be empty: each line names a file, a line
-number and what is missing. `html` is committed, so build it again and commit it when the code
-comments, pages or diagrams change.
+The repository tracks `html/`. The full build replaces that generated folder only after its checks pass. Review the changes before committing. For a basic preview in a fresh copy, use `doxygen doxygen/Doxyfile`. This writes HTML directly and skips coverage, offline packaging and PDF generation.
+
+Extract `../2-Documentation/doxygen-html.zip` on another Mac. With Wi-Fi off, open `index.html`, inspect the Design diagrams and Testing images, search for MaskGenerator and follow its source link.
 
 # Files
 
 | File | What it is |
 |---|---|
-| `doxygen/Doxyfile` | The shared settings. Lists only what differs from the defaults |
+| `doxygen/Doxyfile` | The shared settings. Reads the Python and UML repositories beside this folder |
 | `doxygen/theme/header.html`, `footer.html` | Page frame with the OverLap mark and wordmark |
 | `doxygen/theme/overlap.css` | Colors, fonts and boxes, light and dark |
 | `doxygen/theme/DoxygenLayout.xml` | Order of the top tabs |
@@ -96,8 +96,7 @@ A new class in the M+ layout:
 ## Real example
 
 pbl4_g2::mask_generator::MaskGenerator is a complete example: the file comment explains the
-idea, the constants and attributes have a comment, and every method has `@brief`,
-`@param[in]` and `@return`. Open it from the **Classes** tab and compare with its
+idea, the constants and attributes have a comment, and the methods document their parameters and return values where applicable. Open it from the **Classes** tab and compare with its
 [source](mask__generator_8py_source.html).
 
 # Adding a page
@@ -109,12 +108,8 @@ idea, the constants and attributes have a comment, and every method has `@brief`
    =======
    ```
 3. Link to it from other pages with `@ref results`.
-4. To put it in the top menu, add a line to `doxygen/theme/DoxygenLayout.xml`:
-   ```
-   <tab type="user" url="@ref results" title="Results"/>
-   ```
-5. Pictures: put the file in a folder listed in `IMAGE_PATH` in the Doxyfile and write
-   `\image html file.png "Caption" width=80%`.
+4. Link new pages from an existing guide page. The seven theme files, including the navigation layout, must match the team template for the checked build to pass.
+5. Save pictures in a folder listed in `IMAGE_PATH` and include them with `\image html file.png "Caption" width=80%`.
 
 # Look
 

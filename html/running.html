@@ -10,9 +10,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Running · OverLap docs · PBL4 G2-1</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap"/>
+
+
+<link rel="stylesheet" href="local-fonts.css"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="dynsections.js"></script>
 <script type="text/javascript" src="codefolding.js"></script>
@@ -131,17 +131,18 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('running.html',
 <div class="textblock"><p><a class="anchor" id="md_doxygen_2pages_2running"></a></p>
 <p>Run all commands from the <span class="tt">image_blending_pbl4</span> folder, the one with <a class="el" href="main_8py.html" title="Entry point of the two-projector blending program.">main.py</a>. One laptop drives the left projector and one the right: run <span class="tt">--side left</span> on the left laptop and <span class="tt">--side right</span> on the right one. Set up the room first (see <a class="el" href="setup.html" title="Setup guide">Setup guide</a>).</p>
 <p>The examples use <span class="tt">--offset-x 1470</span>. Replace it with the value for your screens (see <a class="el" href="#offset_x" title="Window position">Window position</a>).</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
 1. Build the pictures</h1>
+<p>Choose one of the following commands. Running both writes the second result over the first in the same output folder. Use separate folders with <span class="tt">--out</span> to keep both.</p>
 <div class="fragment"><div class="line">python3 main.py prepare --geometry     # geometry mode: tape-measure values</div>
 <div class="line">python3 main.py prepare                # measured mode: overlap_px from config.json</div>
-</div><!-- fragment --><p>Run the same command on both laptops, with the same source picture and the same <span class="tt">config.json</span>. Plain <span class="tt">prepare</span> uses measured mode whenever <span class="tt">overlap_px</span> is set; if you measured with a tape, use <span class="tt">--geometry</span>.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
+</div><!-- fragment --><p>Run the same command on both laptops, with the same source picture and the same <span class="tt">config.json</span>. The <span class="tt">--geometry</span> option takes priority. Otherwise, <span class="tt">prepare</span> uses a nonzero <span class="tt">--overlap-px</span> value, then a nonzero value from the settings. If neither is available it uses geometry mode.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
 2. Show the result</h1>
 <div class="fragment"><div class="line">python3 main.py show --side left --what original --offset-x 1470   # before: bright band</div>
 <div class="line">python3 main.py show --side left --what blended  --offset-x 1470   # after</div>
 </div><!-- fragment --><p>Any key closes the picture.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
 3. Tune, if a band is still visible</h1>
 <div class="fragment"><div class="line">python3 main.py tune --side left --offset-x 1470</div>
 </div><!-- fragment --><table class="markdownTable">
@@ -160,7 +161,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('running.html',
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><kbd>Esc</kbd>  </td><td class="markdownTableBodyNone">Close without saving  </td></tr>
 </table>
-<p>A bright band means the gamma is too high or the overlap too small; a dark band means the opposite. Copy the saved values into <span class="tt">config.json</span> on the other laptop, then run <span class="tt">prepare</span> and <span class="tt">show</span> again.</p>
+<p>After checking alignment, lower gamma or increase the overlap if the band is bright. For a dark band, try the reverse. Copy the saved values into <span class="tt">config.json</span> on the other laptop, then run <span class="tt">prepare</span> and <span class="tt">show</span> again.</p>
 <dl class="section note"><dt>Note</dt><dd><span class="tt">tune</span> always shows the measured-mode mask. In geometry mode use it for the gamma only, and keep using <span class="tt">prepare --geometry</span>.</dd></dl>
 <h1 class="doxsection"><a class="anchor" id="offset_x"></a>
 Window position</h1>
@@ -175,7 +176,7 @@ Window position</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">mirrored, or the only screen  </td><td class="markdownTableBodyNone"><span class="tt">0</span> (default)  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
 Command line options</h1>
 <div class="fragment"><div class="line">python3 main.py [--config config.json] [--out images] &lt;command&gt; [options]</div>
 </div><!-- fragment --><table class="markdownTable">
@@ -190,8 +191,8 @@ Command line options</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">show</span>  </td><td class="markdownTableBodyNone"><span class="tt">--side</span>, <span class="tt">--offset-x N</span>, <span class="tt">--what original\|blended\|pattern</span>, <span class="tt">--image PATH</span>  </td><td class="markdownTableBodyNone">Shows one side full-screen  </td></tr>
 </table>
-<p><span class="tt">--side</span> is <span class="tt">left</span> or <span class="tt">right</span> and is required. The default picture is <span class="tt">images/original/panorama_lake.jpg</span>. Exit codes: 0 ok, 1 the picture could not be read, 2 wrong options. The options are defined in build_parser() in <a class="el" href="main_8py.html" title="Entry point of the two-projector blending program.">main.py</a>.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
+<p><span class="tt">pattern</span>, <span class="tt">tune</span> and <span class="tt">show</span> require <span class="tt">--side left</span> or <span class="tt">--side right</span>. The <span class="tt">prepare</span> command builds both sides. The default picture is <span class="tt">images/original/panorama_lake.jpg</span>. Exit codes: 0 ok, 1 the picture could not be read, 2 wrong options. The options are defined in build_parser() in <a class="el" href="main_8py.html" title="Entry point of the two-projector blending program.">main.py</a>.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
 Output files</h1>
 <p><span class="tt">prepare</span> writes into <span class="tt">images/</span> (or the <span class="tt">--out</span> folder):</p>
 <table class="markdownTable">
@@ -223,7 +224,7 @@ Output files</h1>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">OverLap · PBL4 G2-1 · Generated on <span class="timestamp"></span> for OverLap by <a href="https://www.doxygen.org/index.html">Doxygen</a> 1.18.0</li>
+    <li class="footer">OverLap · PBL4 G2-1 · Generated by <a href="https://www.doxygen.org/index.html">Doxygen</a> 1.18.0</li>
   </ul>
 </div>
 </body>

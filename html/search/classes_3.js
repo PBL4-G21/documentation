@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['maskgenerator_0',['MaskGenerator',['../classpbl4__g2_1_1mask__generator_1_1_mask_generator.html',1,'pbl4_g2::mask_generator']]]
+  ['maskgenerator_0',['MaskGenerator',['../classpbl4__g2_1_1mask__generator_1_1MaskGenerator.html',1,'pbl4_g2::mask_generator']]]
 ];

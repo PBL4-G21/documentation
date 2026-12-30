@@ -1,4 +1,6 @@
 var searchData=
 [
-  ['screen_5fsimulator_2epy_0',['screen_simulator.py',['../screen__simulator_8py.html',1,'']]]
+  ['pattern_5foutput_2epy_0',['pattern_output.py',['../pattern__output_8py.html',1,'']]],
+  ['projector_2epy_1',['projector.py',['../projector_8py.html',1,'']]],
+  ['projector_5foutput_2epy_2',['projector_output.py',['../projector__output_8py.html',1,'']]]
 ];
